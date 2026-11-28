@@ -264,10 +264,26 @@ footer a{color:var(--ash)}
     return new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   }
 
-  // The Sunday that starts the week of an ISO date (UTC), so one week's run and its retries group together.
-  function weekOf(iso) {
-    var d = new Date(iso + "T00:00:00Z");
-    d.setUTCDate(d.getUTCDate() - d.getUTCDay());
+  // Each weekly run is one batch: its videos and the next days' retries (a run that ran out of
+  // YouTube quota finishes over the following days). A gap of more than 2 days starts a new batch,
+  // whatever weekday the runs fall on. batchKey maps an added date to its batch's first date.
+  var batchKey = {};
+  function batches(list) {
+    var dates = {}, prev = null, first = null;
+    batchKey = {};
+    list.forEach(function (s) { if (s.added) dates[s.added] = true; });
+    Object.keys(dates).sort().forEach(function (iso) {
+      var t = Date.parse(iso + "T00:00:00Z");
+      if (prev === null || t - prev > 2 * 864e5) first = iso;
+      batchKey[iso] = first; prev = t;
+    });
+  }
+  function weekOf(iso) { return batchKey[iso] || iso; }
+  // Runs belong to a Sunday: a batch is labelled with the Sunday nearest its first date,
+  // so a run done a day early (Saturday) or late (Monday) still shows that Sunday.
+  function sundayOf(iso) {
+    var d = new Date(iso + "T00:00:00Z"), w = d.getUTCDay();
+    d.setUTCDate(d.getUTCDate() + (w <= 3 ? -w : 7 - w));
     return d.toISOString().slice(0, 10);
   }
 
@@ -292,7 +308,7 @@ footer a{color:var(--ash)}
       var group = weeks[k].sort(function (a, b) { return (a.pos === 0 ? -1 : b.pos === 0 ? 1 : byViews(a, b)); });
       var first = group.reduce(function (m, s) { return s.added < m ? s.added : m; }, group[0].added);
       var latest = group.reduce(function (m, s) { return s.added > m ? s.added : m; }, group[0].added);
-      out.push({ heading: true, key: k, date: day(first), count: group.length + (group.length === 1 ? " video" : " videos"),
+      out.push({ heading: true, key: k, date: day(sundayOf(first)), count: group.length + (group.length === 1 ? " video" : " videos"),
                  fresh: !!since && latest > since });
       group.forEach(function (s) { out.push({ song: s }); });
     });
@@ -574,6 +590,7 @@ footer a{color:var(--ash)}
     grid.removeAttribute("aria-busy");
     byId = {};
     songs.forEach(function (s, i) { s.pos = i; s.key = fold(s.artist + "\n" + s.song); byId[s.id] = s; });
+    batches(songs);
     var seen = songs.reduce(function (m, s) { return s.added && s.added > m ? s.added : m; }, "");
     newest = seen ? weekOf(seen) : "";
     try { if (seen) localStorage.setItem("nh-seen", seen); } catch (e) {}
