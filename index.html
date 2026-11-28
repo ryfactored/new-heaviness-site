@@ -18,13 +18,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0d0f14;--text:#f2f4f7;--body:#b8bec9;--label:#9aa5b1;--rule:#2a2f38;--steel:#d5dae3}
+/* Brand: Archivo for text, the chrome gradient from the logo for active states. */
+:root{color-scheme:dark;--bg:#0d0f14;--text:#f2f4f7;--body:#b8bec9;--label:#9aa5b1;--rule:#2a2f38;--steel:#d5dae3;
+  --chrome:linear-gradient(180deg,#fff 0%,#c9d1da 30%,#4b5563 55%,#e8edf2 75%,#8a96a3 100%);
+  --chrome-x:linear-gradient(90deg,#8a96a3 0%,#e8edf2 30%,#fff 50%,#c9d1da 70%,#4b5563 100%)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--steel)}a:hover{color:#fff}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+::selection{background:#c9d1da;color:var(--bg)}
+:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+a{color:var(--steel);text-underline-offset:3px}a:hover{color:#fff}
 main{max-width:1040px;margin:0 auto;padding:32px 20px 40px;display:flex;flex-direction:column;gap:24px}
 .intro{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .brand{margin:0;width:100%;max-width:460px}.brand img{display:block;width:100%;height:auto}
@@ -33,20 +38,21 @@ main{max-width:1040px;margin:0 auto;padding:32px 20px 40px;display:flex;flex-dir
 .player{position:relative;width:100%;max-width:calc(54vh * 16 / 9);align-self:center;aspect-ratio:16/9;background:#000;border:1px solid var(--rule)}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--rule)}
-.label{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--label)}
+.label{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--label)}
+h2.label,h3.label{margin:0}
+.since{color:var(--steel)}
 .bar a{font-size:15px}
 .tools{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .sort{display:flex;gap:4px}
 .sort button{font:inherit;font-size:15px;color:var(--label);background:none;border:0;border-bottom:1px solid transparent;padding:0 8px;min-height:44px;cursor:pointer}
 .sort button:hover{color:var(--text)}
-.sort button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--steel)}
+.sort button[aria-pressed="true"],.search-btn[aria-expanded="true"]{color:var(--text);background:var(--chrome-x) bottom/100% 2px no-repeat}
 .search{display:flex;align-items:center}
 .search-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;color:var(--label);background:none;border:0;cursor:pointer}
 .search-btn:hover,.search-btn:focus-visible,.search-btn[aria-expanded="true"]{color:var(--text)}
-.search-btn{border-bottom:1px solid transparent}
-.search-btn[aria-expanded="true"]{border-bottom-color:var(--steel)}
 .search-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-top:16px}
 .search-box{display:flex;align-items:center;flex:1 1 260px;min-width:0;border-bottom:1px solid var(--steel)}
+.search-box:focus-within{border-bottom-color:#fff;box-shadow:0 1px 0 #fff}
 .search-box input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--text);background:transparent;border:0;outline:0;min-height:44px;padding:0 4px}
 .search-box input::placeholder{color:var(--label)}
 .search-box button{font:inherit;font-size:20px;line-height:1;color:var(--label);background:none;border:0;min-width:36px;min-height:44px;cursor:pointer}
@@ -56,10 +62,15 @@ main{max-width:1040px;margin:0 auto;padding:32px 20px 40px;display:flex;flex-dir
 .week{grid-column:1/-1;padding-bottom:8px;border-bottom:1px solid var(--rule)}
 .week:not(:first-child){margin-top:20px}
 .card{display:flex;flex-direction:column;gap:10px;min-width:0;text-decoration:none;color:inherit}
-.thumb{display:block;aspect-ratio:16/9;overflow:hidden;background:#161a22;outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s}
+.thumb{position:relative;display:block;aspect-ratio:16/9;background:#161a22;outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s}
 .thumb img{display:block;width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .15s}
 .card:hover .thumb img,.card:focus-visible .thumb img{opacity:1}
-.card[aria-current="true"] .thumb{outline-color:var(--steel)}
+.card:focus-visible{outline:0}
+.card:focus-visible .thumb{outline-color:var(--steel)}
+/* Now playing: a thin chrome ring around the thumbnail. */
+.card[aria-current="true"] .thumb::after{content:"";position:absolute;inset:-5px;padding:2px;background:var(--chrome);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card[aria-current="true"] .thumb img{opacity:1}
 .meta{display:flex;flex-direction:column;gap:2px;min-width:0}
 .artist,.song{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .artist{font-size:16px;font-weight:600;color:var(--text)}
@@ -74,6 +85,16 @@ main{max-width:1040px;margin:0 auto;padding:32px 20px 40px;display:flex;flex-dir
 @media (prefers-reduced-motion:no-preference){.skel{animation:skel 1.4s ease-in-out infinite alternate}}
 @keyframes skel{to{opacity:.45}}
 .notice{margin:24px 0 0;font-size:16px;color:var(--body)}
+/* Phones: compact rows (thumbnail beside the names), so a week isn't a page-long scroll. */
+@media (max-width:599px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  .week:not(:first-child){margin-top:14px}
+  .card,.skel{flex-direction:row;align-items:center;gap:14px}
+  .card .thumb,.skel .thumb{flex:0 0 44%}
+  .card .meta,.skel .meta{flex:1}
+  .artist,.song{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .artist{font-size:15px}.song{font-size:14px}
+}
 footer{margin-top:12px;font-size:14px}
 </style>
 </head>
@@ -85,7 +106,7 @@ footer{margin-top:12px;font-size:14px}
 </div>
 <div class="player"><div id="player"></div><noscript><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQJf2JuUxsz0" title="New Heaviness: Latest" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></noscript></div>
 <section aria-labelledby="songs-label">
-<div class="bar"><span class="label"><span id="songs-label">On the playlist</span><span id="updated"></span></span><span class="tools"><span class="search" id="search" hidden><button type="button" class="search-btn" id="search-open" aria-label="Search the playlist" aria-expanded="false" aria-controls="search-row" title="Search (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></span><span class="sort" role="group" aria-label="Order" id="sort" hidden><button type="button" data-sort="new" aria-pressed="true">New</button><button type="button" data-sort="popular" aria-pressed="false">Popular</button></span><a id="all" href="https://www.youtube.com/playlist?list=PLQJf2JuUxsz0">Open the playlist on YouTube</a></span></div>
+<div class="bar"><h2 class="label" id="songs-label">On the playlist<span id="updated"></span></h2><span class="tools"><span class="search" id="search" hidden><button type="button" class="search-btn" id="search-open" aria-label="Search the playlist" aria-expanded="false" aria-controls="search-row" title="Search (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></span><span class="sort" role="group" aria-label="Order" id="sort" hidden><button type="button" data-sort="new" aria-pressed="true">New</button><button type="button" data-sort="popular" aria-pressed="false">Popular</button></span><a id="all" href="https://www.youtube.com/playlist?list=PLQJf2JuUxsz0">Open the playlist on YouTube</a></span></div>
 <div class="search-row" id="search-row" hidden><span class="search-box"><input id="q" type="text" placeholder="Band or song" aria-label="Search the playlist by band or song" autocomplete="off" spellcheck="false"><button type="button" id="search-clear" aria-label="Clear search">×</button></span><p class="status" id="status" role="status" aria-live="polite"></p></div>
 <ul class="grid" id="grid" aria-busy="true"></ul>
 <p class="notice" id="notice" role="alert" hidden>Couldn't load the list right now. <a href="https://www.youtube.com/playlist?list=PLQJf2JuUxsz0">Watch the playlist on YouTube</a>, or try again in a minute.</p>
@@ -99,7 +120,15 @@ footer{margin-top:12px;font-size:14px}
   var grid = document.getElementById("grid"), more = document.getElementById("more");
   var all = document.getElementById("all");
   var sortBox = document.getElementById("sort");
-  var songs = [], items = [], shownSongs = 0, totalSongs = 0, next = 0, mode = "new", query = "";
+  var songs = [], items = [], shownSongs = 0, totalSongs = 0, next = 0, mode = "new", query = "", nowId = "";
+
+  // "New since your last visit": the newest date this browser saw before this visit. It's kept for the
+  // whole browser session, so reloading doesn't clear the marks. Only stored in this browser.
+  var since = "";
+  try {
+    since = sessionStorage.getItem("nh-since");
+    if (since === null) { since = localStorage.getItem("nh-seen") || ""; sessionStorage.setItem("nh-since", since); }
+  } catch (e) { since = ""; }
   var search = document.getElementById("search"), openBtn = document.getElementById("search-open");
   var box = document.getElementById("search-row"), input = document.getElementById("q");
   var status = document.getElementById("status");
@@ -145,7 +174,9 @@ footer{margin-top:12px;font-size:14px}
       // The first video on the playlist is the week's featured pick (chosen in the weekly PR): it leads its week.
       var group = weeks[k].sort(function (a, b) { return (a.pos === 0 ? -1 : b.pos === 0 ? 1 : byViews(a, b)); });
       var first = group.reduce(function (m, s) { return s.added < m ? s.added : m; }, group[0].added);
-      out.push({ heading: "Added " + day(first) + " · " + group.length + (group.length === 1 ? " video" : " videos") });
+      var latest = group.reduce(function (m, s) { return s.added > m ? s.added : m; }, group[0].added);
+      out.push({ heading: "Added " + day(first) + " · " + group.length + (group.length === 1 ? " video" : " videos"),
+                 fresh: !!since && latest > since });
       group.forEach(function (s) { out.push({ song: s }); });
     });
     return out;
@@ -154,7 +185,8 @@ footer{margin-top:12px;font-size:14px}
   function card(s) {
     var li = el("li"), a = el("a", "card"), thumb = el("span", "thumb"), img = el("img"), meta = el("span", "meta");
     a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(s.id) + "&list=" + LIST;
-    a.dataset.pos = s.pos;
+    a.dataset.pos = s.pos; a.dataset.id = s.id;
+    if (s.id === nowId) a.setAttribute("aria-current", "true");
     a.setAttribute("aria-label", "Play " + s.artist + " – " + s.song);
     img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(s.id) + "/mqdefault.jpg";
     img.alt = ""; img.loading = "lazy"; img.width = 320; img.height = 180;
@@ -172,7 +204,9 @@ footer{margin-top:12px;font-size:14px}
       var it = items[next];
       if (shownSongs >= limit) break;
       if (it.heading) {
-        frag.appendChild(el("li", "week label", it.heading));
+        var li = el("li", "week"), h = el("h3", "label", it.heading);
+        if (it.fresh) h.appendChild(el("span", "since", " · New since your last visit"));
+        li.appendChild(h); frag.appendChild(li);
       } else {
         frag.appendChild(card(it.song));
         shownSongs++;
@@ -189,18 +223,26 @@ footer{margin-top:12px;font-size:14px}
     items = build(); next = 0; shownSongs = 0;
     totalSongs = items.filter(function (it) { return it.song; }).length;
     if (query) {
-      status.textContent = totalSongs ? totalSongs + (totalSongs === 1 ? " match" : " matches")
-        : "Nothing on Latest matches “" + input.value.trim() + "”";
+      status.textContent = "";
+      if (totalSongs) status.textContent = totalSongs + (totalSongs === 1 ? " match" : " matches");
+      else {
+        // The site only holds the last 3 months; say where older picks are.
+        status.appendChild(document.createTextNode("Nothing from the last 3 months matches “" + input.value.trim() + "”. Older picks are in the "));
+        var yr = el("a", "", "year playlists on YouTube");
+        yr.href = "https://www.youtube.com/@newheaviness/playlists";
+        status.appendChild(yr); status.appendChild(document.createTextNode("."));
+      }
       render(Infinity);
       return;
     }
     status.textContent = "";
-    // Show at least the whole newest week.
-    var firstWeek = 0;
-    if (items[0] && items[0].heading) {
-      for (var i = 1; i < items.length && items[i].song; i++) firstWeek++;
+    // Show at least the whole newest week, and every week that is new since the last visit.
+    var open = 0;
+    for (var i = 0; items[0] && items[0].heading && i < items.length; i++) {
+      if (items[i].heading && i > 0 && !items[i].fresh) break;
+      if (items[i].song) open++;
     }
-    render(Math.max(FIRST, firstWeek));
+    render(Math.max(FIRST, open));
   }
 
   function show(newMode) {
@@ -254,6 +296,27 @@ footer{margin-top:12px;font-size:14px}
     if (autoplay) setTimeout(function () { if (playWhenCued) { playWhenCued = false; yt.playVideo(); } }, 1500);
   }
 
+  // The video the player is on. Right after a new queue is cued, getVideoData() can still
+  // report the previous video, so the queue position is asked first.
+  function currentId() {
+    try {
+      var list = yt.getPlaylist(), i = yt.getPlaylistIndex();
+      if (list && i >= 0 && list[i]) return list[i];
+    } catch (e) {}
+    return (yt.getVideoData() || {}).video_id;
+  }
+
+  // Moves the highlight to the card of the video that is playing (if it's on screen).
+  function mark(id) {
+    if (!id) return;
+    nowId = id;
+    var cur = grid.querySelector('[aria-current="true"]');
+    if (cur) cur.removeAttribute("aria-current");
+    Array.prototype.some.call(grid.querySelectorAll("a.card"), function (a) {
+      if (a.dataset.id === id) { a.setAttribute("aria-current", "true"); return true; }
+    });
+  }
+
   function play(id) {
     var ids = order(), slice = ids.slice(Math.max(0, ids.indexOf(id)), Math.max(0, ids.indexOf(id)) + MAX_QUEUE);
     if (ytReady) cue(slice, 0, true); else embed(slice, true);
@@ -267,7 +330,7 @@ footer{margin-top:12px;font-size:14px}
     if (!ytReady) { if (fallback) embed(ids, false); return; }
     var state = yt.getPlayerState();
     if (state !== 1 && state !== 2 && state !== 3) { cue(ids.slice(0, MAX_QUEUE), 0, false); return; }
-    var current = (yt.getVideoData() || {}).video_id, i = Math.max(0, ids.indexOf(current));
+    var current = currentId(), i = Math.max(0, ids.indexOf(current));
     cue(ids.slice(i, i + MAX_QUEUE), yt.getCurrentTime() || 0, state !== 2);
   }
 
@@ -290,7 +353,12 @@ footer{margin-top:12px;font-size:14px}
       playerVars: { playsinline: 1, rel: 0 },
       events: {
         onReady: function () { ytReady = true; yt.getIframe().title = "New Heaviness player"; queue(); },
-        onStateChange: function (e) { if (e.data === 5 && playWhenCued) { playWhenCued = false; yt.playVideo(); } }
+        onStateChange: function (e) {
+          if (e.data === 5 && playWhenCued) { playWhenCued = false; yt.playVideo(); }
+          // Keep the highlight on whatever is playing, also when the queue moves on by itself.
+          // While a clicked video is still being cued, a late "playing" from the old one is ignored.
+          if (e.data === 1 && !playWhenCued) mark(currentId());
+        }
       }
     });
   };
@@ -309,9 +377,7 @@ footer{margin-top:12px;font-size:14px}
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     play(songs[+a.dataset.pos].id);
-    var cur = grid.querySelector('[aria-current="true"]');
-    if (cur) cur.removeAttribute("aria-current");
-    a.setAttribute("aria-current", "true");
+    mark(a.dataset.id);
     document.querySelector(".player").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
@@ -359,6 +425,8 @@ footer{margin-top:12px;font-size:14px}
       if (!songs.length) { fail(); return; }
       grid.removeAttribute("aria-busy");
       songs.forEach(function (s, i) { s.pos = i; s.key = fold(s.artist + "\n" + s.song); });
+      var seen = songs.reduce(function (m, s) { return s.added && s.added > m ? s.added : m; }, "");
+      try { if (seen) localStorage.setItem("nh-seen", seen); } catch (e) {}
       search.hidden = false;
       more.textContent = "Show all " + songs.length;
       all.textContent = "All " + songs.length + " on YouTube";
