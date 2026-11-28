@@ -16,10 +16,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="New Heaviness: the best new heavy music videos">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Archivo is served from this site and preloaded, so a refresh paints in it straight away instead of swapping fonts. */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/archivo-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* Brand: Archivo for text, the chrome gradient from the logo for active states. */
 :root{color-scheme:dark;--bg:#0d0f14;--text:#f2f4f7;--body:#b8bec9;--label:#9aa5b1;--rule:#2a2f38;--steel:#d5dae3;
   --chrome:linear-gradient(180deg,#fff 0%,#c9d1da 30%,#4b5563 55%,#e8edf2 75%,#8a96a3 100%);
@@ -398,8 +401,33 @@ footer{margin-top:12px;font-size:14px}
     }
   });
 
-  // Placeholder cards while songs.json loads.
-  (function () {
+  // The list as this browser last saw it, drawn straight away on a return visit, so a refresh
+  // doesn't flash empty placeholders or lose the scroll position. songs.json then replaces it if it changed.
+  var KEY = "nh-songs", cachedText = null, loaded = false;
+  try { cachedText = localStorage.getItem(KEY); } catch (e) {}
+
+  function start(d) {
+    var list = (d && d.songs) || [];
+    if (!list.length) return false;
+    songs = list;
+    loaded = true;
+    grid.removeAttribute("aria-busy");
+    songs.forEach(function (s, i) { s.pos = i; s.key = fold(s.artist + "\n" + s.song); });
+    var seen = songs.reduce(function (m, s) { return s.added && s.added > m ? s.added : m; }, "");
+    try { if (seen) localStorage.setItem("nh-seen", seen); } catch (e) {}
+    search.hidden = false;
+    more.textContent = "Show all " + songs.length;
+    all.textContent = "All " + songs.length + " on YouTube";
+    document.getElementById("updated").textContent = d.updated ? " · Updated " + day(d.updated) : "";
+    sortBox.hidden = songs[0].vpd === undefined;
+    show(mode);
+    return true;
+  }
+
+  try { if (cachedText) start(JSON.parse(cachedText)); } catch (e) {}
+
+  // Placeholder cards while songs.json loads (first visit only).
+  if (!loaded) (function () {
     var frag = document.createDocumentFragment();
     for (var i = 0; i < 8; i++) {
       var li = el("li", "skel"), thumb = el("span", "thumb"), meta = el("span", "meta");
@@ -411,6 +439,7 @@ footer{margin-top:12px;font-size:14px}
   })();
 
   function fail() {
+    if (loaded) return; // The saved list is already showing.
     failed = true;
     grid.textContent = "";
     grid.removeAttribute("aria-busy");
@@ -419,20 +448,11 @@ footer{margin-top:12px;font-size:14px}
   }
 
   fetch("songs.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) {
-      songs = (d && d.songs) || [];
-      if (!songs.length) { fail(); return; }
-      grid.removeAttribute("aria-busy");
-      songs.forEach(function (s, i) { s.pos = i; s.key = fold(s.artist + "\n" + s.song); });
-      var seen = songs.reduce(function (m, s) { return s.added && s.added > m ? s.added : m; }, "");
-      try { if (seen) localStorage.setItem("nh-seen", seen); } catch (e) {}
-      search.hidden = false;
-      more.textContent = "Show all " + songs.length;
-      all.textContent = "All " + songs.length + " on YouTube";
-      if (d.updated) document.getElementById("updated").textContent = " · Updated " + day(d.updated);
-      sortBox.hidden = songs[0].vpd === undefined;
-      show("new");
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (text) {
+      if (text === cachedText) return; // Unchanged: nothing to redraw.
+      if (!start(JSON.parse(text))) { fail(); return; }
+      try { localStorage.setItem(KEY, text); } catch (e) {}
     })
     .catch(fail);
 })();
