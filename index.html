@@ -25,12 +25,12 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--steel)}a:hover{color:#fff}
-main{max-width:1040px;margin:0 auto;padding:48px 20px 40px;display:flex;flex-direction:column;gap:28px}
-.intro{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
-.brand{margin:0;width:100%;max-width:640px}.brand img{display:block;width:100%;height:auto}
-.intro p{margin:0;max-width:620px;font-size:18px;color:var(--body)}
-.intro .follow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:-8px;font-size:15px;color:var(--label)}
-.player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--rule)}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 40px;display:flex;flex-direction:column;gap:24px}
+.intro{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.brand{margin:0;width:100%;max-width:460px}.brand img{display:block;width:100%;height:auto}
+.intro .follow{margin:0;font-size:15px}
+/* Capped by the window height, so the newest videos start inside the first screen. */
+.player{position:relative;width:100%;max-width:calc(54vh * 16 / 9);align-self:center;aspect-ratio:16/9;background:#000;border:1px solid var(--rule)}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .label{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--label)}
@@ -67,6 +67,13 @@ main{max-width:1040px;margin:0 auto;padding:48px 20px 40px;display:flex;flex-dir
 .more-wrap{display:flex;justify-content:center;margin-top:28px}
 .more{font:inherit;font-size:15px;color:var(--text);background:transparent;border:1px solid #5b6673;padding:10px 22px;min-height:44px;cursor:pointer}
 .more:hover{border-color:var(--steel)}
+.skel{display:flex;flex-direction:column;gap:10px}
+.skel .thumb{background:#161a22}
+.skel .meta i{display:block;height:12px;margin:5px 0;background:#161a22}
+.skel .meta i:first-child{width:55%}.skel .meta i:last-child{width:80%}
+@media (prefers-reduced-motion:no-preference){.skel{animation:skel 1.4s ease-in-out infinite alternate}}
+@keyframes skel{to{opacity:.45}}
+.notice{margin:24px 0 0;font-size:16px;color:var(--body)}
 footer{margin-top:12px;font-size:14px}
 </style>
 </head>
@@ -74,14 +81,14 @@ footer{margin-top:12px;font-size:14px}
 <main>
 <div class="intro">
 <h1 class="brand"><img src="header.png" alt="New Heaviness" width="1400" height="260"></h1>
-<p>The best new heavy music videos, hand-picked and updated regularly. Metal, hardcore, punk, and rock.</p>
 <p class="follow"><a href="https://www.youtube.com/@newheaviness?sub_confirmation=1">Follow on YouTube</a></p>
 </div>
 <div class="player"><div id="player"></div><noscript><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQJf2JuUxsz0" title="New Heaviness: Latest" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></noscript></div>
 <section aria-labelledby="songs-label">
 <div class="bar"><span class="label"><span id="songs-label">On the playlist</span><span id="updated"></span></span><span class="tools"><span class="search" id="search" hidden><button type="button" class="search-btn" id="search-open" aria-label="Search the playlist" aria-expanded="false" aria-controls="search-row" title="Search (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></span><span class="sort" role="group" aria-label="Order" id="sort" hidden><button type="button" data-sort="new" aria-pressed="true">New</button><button type="button" data-sort="popular" aria-pressed="false">Popular</button></span><a id="all" href="https://www.youtube.com/playlist?list=PLQJf2JuUxsz0">Open the playlist on YouTube</a></span></div>
 <div class="search-row" id="search-row" hidden><span class="search-box"><input id="q" type="text" placeholder="Band or song" aria-label="Search the playlist by band or song" autocomplete="off" spellcheck="false"><button type="button" id="search-clear" aria-label="Clear search">×</button></span><p class="status" id="status" role="status" aria-live="polite"></p></div>
-<ul class="grid" id="grid"></ul>
+<ul class="grid" id="grid" aria-busy="true"></ul>
+<p class="notice" id="notice" role="alert" hidden>Couldn't load the list right now. <a href="https://www.youtube.com/playlist?list=PLQJf2JuUxsz0">Watch the playlist on YouTube</a>, or try again in a minute.</p>
 <div class="more-wrap"><button class="more" id="more" type="button" hidden>Show all</button></div>
 </section>
 <footer><a href="privacy.html">Privacy policy</a></footer>
@@ -218,7 +225,7 @@ footer{margin-top:12px;font-size:14px}
 
   // The player plays in the order on screen, through the YouTube IFrame API.
   // A queue holds at most 200 videos, so it starts from the chosen video.
-  var MAX_QUEUE = 200, yt = null, ytReady = false, playWhenCued = false, fallback = false;
+  var MAX_QUEUE = 200, yt = null, ytReady = false, playWhenCued = false, fallback = false, failed = false;
 
   // The whole list in the current order, whatever the search shows: a match plays on into the rest.
   function order() {
@@ -254,6 +261,7 @@ footer{margin-top:12px;font-size:14px}
 
   // After a reorder: a video that is playing or paused keeps its place, with the new order behind it.
   function queue() {
+    if (failed) { playlistOnly(); return; }
     if (!items.length) return;
     var ids = order();
     if (!ytReady) { if (fallback) embed(ids, false); return; }
@@ -261,6 +269,18 @@ footer{margin-top:12px;font-size:14px}
     if (state !== 1 && state !== 2 && state !== 3) { cue(ids.slice(0, MAX_QUEUE), 0, false); return; }
     var current = (yt.getVideoData() || {}).video_id, i = Math.max(0, ids.indexOf(current));
     cue(ids.slice(i, i + MAX_QUEUE), yt.getCurrentTime() || 0, state !== 2);
+  }
+
+  // Without songs.json the player still offers the whole playlist, in YouTube's own order.
+  function playlistOnly() {
+    if (ytReady) { yt.cuePlaylist({ listType: "playlist", list: LIST }); return; }
+    if (!fallback) return;
+    var frame = document.getElementById("player"), f = document.createElement("iframe");
+    f.id = "player"; f.title = "New Heaviness player"; f.allowFullscreen = true;
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + LIST;
+    frame.replaceWith(f);
   }
 
   window.onYouTubeIframeAPIReady = function () {
@@ -312,11 +332,32 @@ footer{margin-top:12px;font-size:14px}
     }
   });
 
+  // Placeholder cards while songs.json loads.
+  (function () {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 8; i++) {
+      var li = el("li", "skel"), thumb = el("span", "thumb"), meta = el("span", "meta");
+      li.setAttribute("aria-hidden", "true");
+      meta.appendChild(el("i")); meta.appendChild(el("i"));
+      li.appendChild(thumb); li.appendChild(meta); frag.appendChild(li);
+    }
+    grid.appendChild(frag);
+  })();
+
+  function fail() {
+    failed = true;
+    grid.textContent = "";
+    grid.removeAttribute("aria-busy");
+    document.getElementById("notice").hidden = false;
+    queue();
+  }
+
   fetch("songs.json", { cache: "no-cache" })
-    .then(function (r) { return r.json(); })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
-      songs = d.songs || [];
-      if (!songs.length) return;
+      songs = (d && d.songs) || [];
+      if (!songs.length) { fail(); return; }
+      grid.removeAttribute("aria-busy");
       songs.forEach(function (s, i) { s.pos = i; s.key = fold(s.artist + "\n" + s.song); });
       search.hidden = false;
       more.textContent = "Show all " + songs.length;
@@ -325,7 +366,7 @@ footer{margin-top:12px;font-size:14px}
       sortBox.hidden = songs[0].vpd === undefined;
       show("new");
     })
-    .catch(function () {});
+    .catch(fail);
 })();
 </script>
 </body>
