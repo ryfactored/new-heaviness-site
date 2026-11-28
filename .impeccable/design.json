@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: New Heaviness",
+  "extensions": {
+    "colorMeta": {
+      "soot": { "role": "neutral", "displayName": "Soot", "canonical": "#1b1615", "tonalRamp": ["#0b0908", "#1b1615", "#221c1a", "#2c2522", "#3a312c", "#5e5956", "#a39b92", "#d3cec7"] },
+      "soot-raised": { "role": "neutral", "displayName": "Raised Soot", "canonical": "#221c1a", "tonalRamp": ["#0e0b0a", "#171211", "#221c1a", "#2e2724", "#433a36", "#6a625d", "#a39b92", "#e6e1db"] },
+      "soot-pressed": { "role": "neutral", "displayName": "Pressed Soot", "canonical": "#2c2522", "tonalRamp": ["#0e0b0a", "#1b1615", "#2c2522", "#3a312c", "#4f4641", "#766d67", "#aca49c", "#e6e1db"] },
+      "soot-line": { "role": "neutral", "displayName": "Soot Line", "canonical": "#3a312c", "tonalRamp": ["#120e0c", "#221c1a", "#3a312c", "#4c423c", "#62574f", "#857a71", "#b3aaa1", "#e6e1db"] },
+      "glow-warm": { "role": "neutral", "displayName": "Warm Glow", "canonical": "#2a201b", "tonalRamp": ["#0f0b09", "#1b1411", "#2a201b", "#3a2d26", "#554339", "#7f6a5e", "#b4a399", "#e8ded8"] },
+      "glow-low": { "role": "neutral", "displayName": "Low Glow", "canonical": "#201917", "tonalRamp": ["#0d0a09", "#171211", "#201917", "#2e2522", "#463a35", "#6f625c", "#a99d97", "#e6ded9"] },
+      "ash": { "role": "neutral", "displayName": "Ash", "canonical": "#d3cec7", "tonalRamp": ["#2a2724", "#4a4642", "#6b6661", "#8d8781", "#aea8a1", "#d3cec7", "#e4e0da", "#f3f1ee"] },
+      "ash-dim": { "role": "neutral", "displayName": "Dim Ash", "canonical": "#a39b92", "tonalRamp": ["#24211e", "#423d38", "#625b54", "#827a71", "#a39b92", "#bfb8b0", "#d8d3cd", "#eeebe7"] },
+      "glaze": { "role": "secondary", "displayName": "Silver Glaze", "canonical": "#dedad3", "tonalRamp": ["#2b2926", "#4c4945", "#6e6a65", "#918d87", "#b5b1aa", "#cbc7c0", "#dedad3", "#f2f0ec"] },
+      "glaze-lo": { "role": "secondary", "displayName": "Low Glaze", "canonical": "#cbc7c0", "tonalRamp": ["#2a2825", "#4a4743", "#6b6863", "#8d8a84", "#aeaba4", "#cbc7c0", "#dedad3", "#f2f0ec"] },
+      "ink": { "role": "secondary", "displayName": "Glaze Ink", "canonical": "#1f1a17", "tonalRamp": ["#0d0a09", "#1f1a17", "#352e2a", "#4b433c", "#665d55", "#8a8178", "#b5aea6", "#e4e0db"] },
+      "ink-dim": { "role": "secondary", "displayName": "Glaze Ink Dim", "canonical": "#4b433c", "tonalRamp": ["#141110", "#2b2622", "#4b433c", "#635a52", "#7d736a", "#9d948b", "#c2bbb3", "#e8e4df"] },
+      "ember": { "role": "primary", "displayName": "Ember", "canonical": "#e8692a", "tonalRamp": ["#3a160a", "#5e2410", "#8a3615", "#b84c1d", "#e8692a", "#f08c5a", "#f6b896", "#fbe3d5"] },
+      "on-ember": { "role": "primary", "displayName": "On Ember", "canonical": "#1b1615", "tonalRamp": ["#0b0908", "#1b1615", "#2c2522", "#3a312c", "#5e5956", "#a39b92", "#d3cec7", "#f3f1ee"] },
+      "frame-grey": { "role": "neutral", "displayName": "Frame Grey", "canonical": "color-mix(in srgb, var(--glaze-lo) 38%, var(--soot))", "tonalRamp": ["#1b1615", "#2c2724", "#3f3a37", "#5e5956", "#7a7571", "#97928d", "#b6b2ac", "#d6d3cd"] },
+      "thumb-ground": { "role": "neutral", "displayName": "Thumb Ground", "canonical": "#2a2320", "tonalRamp": ["#0e0b0a", "#1b1615", "#2a2320", "#3a312c", "#544a44", "#7a706a", "#aea69f", "#e4dfda"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Week date in the side column, uppercase. 38px under 1100px, 28px on phones." },
+      "headline": { "displayName": "Headline", "purpose": "Band now playing, clamped to three lines. 28px under 1100px, 22px on phones." },
+      "title": { "displayName": "Title", "purpose": "Band name on the week's featured 2x2 card." },
+      "card-artist": { "displayName": "Card Artist", "purpose": "Band name under each thumbnail; Follow button label." },
+      "body": { "displayName": "Body", "purpose": "Base text and notices, tabular numerals, max 60ch." },
+      "secondary": { "displayName": "Secondary", "purpose": "Song titles under thumbnails, dim ash." },
+      "label": { "displayName": "Label", "purpose": "Uppercase names of side-column controls and states, and week counts (13px)." },
+      "tag": { "displayName": "Tag", "purpose": "Ember Now playing tag on a thumbnail, uppercase." }
+    },
+    "shadows": [
+      { "name": "player-lift", "value": "0 10px 24px -14px rgba(0,0,0,.6)", "purpose": "Under the glazed player frame." },
+      { "name": "follow-rest", "value": "0 6px 14px -6px rgba(0,0,0,.7)", "purpose": "Follow button at rest." },
+      { "name": "follow-hover", "value": "0 10px 20px -8px rgba(0,0,0,.8)", "purpose": "Follow button on hover, with a 1px rise." },
+      { "name": "pressed-option", "value": "0 1px 3px rgba(0,0,0,.4)", "purpose": "Active sort option." },
+      { "name": "tag", "value": "0 2px 6px rgba(0,0,0,.45)", "purpose": "Ember Now playing tag." },
+      { "name": "screen-edge", "value": "inset 0 0 0 1px rgba(31,26,23,.6)", "purpose": "Inner edge of the video screen inside the player frame." },
+      { "name": "now-playing-rim", "value": "inset 0 0 0 2px #e8692a", "purpose": "Ember rim on the current card's thumbnail frame." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Out-expo easing for lifts, arrow nudges and the now-playing rim." },
+      { "name": "lift", "value": "transform .25s, box-shadow .25s", "purpose": "Follow hover rise; outbound arrow nudge." },
+      { "name": "tone", "value": ".2s", "purpose": "Background, border, colour and underline changes on controls." },
+      { "name": "rim", "value": "box-shadow .4s", "purpose": "Now-playing rim arriving on a card." },
+      { "name": "skeleton", "value": "1.4s ease-in-out infinite alternate, to opacity .45", "purpose": "Loading placeholders, only with no reduced-motion preference." },
+      { "name": "reduced-motion", "value": "animation and transition none", "purpose": "All motion off under prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "1100px" },
+      { "name": "phone", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Follow Button",
+      "kind": "button",
+      "refersTo": "button-follow",
+      "description": "The glazed primary action in the side column: follow the YouTube channel.",
+      "html": "<a class=\"ds-follow\" href=\"#\"><span>Follow on YouTube<small>@newheaviness</small></span><svg width=\"28\" height=\"20\" viewBox=\"0 0 28 20\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"26\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M11.5 6.2v7.6L18 10z\" fill=\"currentColor\"/></svg></a>",
+      "css": ".ds-follow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:290px;padding:13px 14px;border-radius:4px;text-decoration:none;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:15px;line-height:1.3;background:#dedad3;color:#1f1a17;box-shadow:0 6px 14px -6px rgba(0,0,0,.7);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1)} .ds-follow small{display:block;font-weight:500;font-size:13px;color:#4b433c} .ds-follow svg{flex:none} .ds-follow:hover{transform:translateY(-1px);box-shadow:0 10px 20px -8px rgba(0,0,0,.8)} .ds-follow:focus-visible{outline:2px solid #d3cec7;outline-offset:3px}"
+    },
+    {
+      "name": "Show All Button",
+      "kind": "button",
+      "refersTo": "button-more",
+      "description": "Secondary soot-well button that expands the list.",
+      "html": "<button class=\"ds-more\" type=\"button\">Show all 312</button>",
+      "css": ".ds-more{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:15px;font-weight:600;color:#d3cec7;background:#221c1a;border:1px solid #3a312c;border-radius:4px;padding:12px 18px;min-height:44px;cursor:pointer;transition:border-color .2s,background .2s} .ds-more:hover{border-color:#a39b92;background:#2c2522} .ds-more:focus-visible{outline:2px solid #d3cec7;outline-offset:3px}"
+    },
+    {
+      "name": "Playlist Link",
+      "kind": "button",
+      "refersTo": "button-more",
+      "description": "Tertiary outbound link with a soot-line underline and an up-right arrow.",
+      "html": "<a class=\"ds-all\" href=\"#\"><span>All 312 on YouTube</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M4 10L10 4M5 4h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-all{display:flex;align-items:center;justify-content:space-between;gap:10px;width:290px;min-height:32px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:15px;font-weight:600;color:#d3cec7;text-decoration:none} .ds-all span{text-decoration:underline;text-decoration-color:#3a312c;text-underline-offset:.28em;text-decoration-thickness:1px;transition:text-decoration-color .2s} .ds-all:hover span{text-decoration-color:#d3cec7} .ds-all svg{flex:none;color:#a39b92;transition:transform .25s cubic-bezier(.16,1,.3,1)} .ds-all:hover svg{transform:translate(2px,-2px)} .ds-all:focus-visible{outline:2px solid #d3cec7;outline-offset:3px;border-radius:3px}"
+    },
+    {
+      "name": "Order Control",
+      "kind": "chip",
+      "refersTo": "sort-group",
+      "description": "Two-option segmented control for New and Popular.",
+      "html": "<div class=\"ds-sort\" role=\"group\" aria-label=\"Order\"><button type=\"button\" aria-pressed=\"true\">New</button><button type=\"button\" aria-pressed=\"false\">Popular</button></div>",
+      "css": ".ds-sort{display:flex;width:290px;border:1px solid #3a312c;border-radius:4px;padding:3px;gap:3px;background:#221c1a} .ds-sort button{flex:1;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:15px;font-weight:600;color:#a39b92;background:none;border:0;border-radius:2px;min-height:38px;cursor:pointer;transition:background .2s,color .2s} .ds-sort button:hover{color:#d3cec7} .ds-sort button[aria-pressed=\"true\"]{color:#d3cec7;background:#2c2522;box-shadow:0 1px 3px rgba(0,0,0,.4)} .ds-sort button:focus-visible{outline:2px solid #d3cec7;outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Soot-well search by band or song, ember caret.",
+      "html": "<div class=\"ds-field\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M11 11l3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><input type=\"text\" placeholder=\"Band or song\" aria-label=\"Search\"></div>",
+      "css": ".ds-field{display:flex;align-items:center;gap:8px;width:290px;background:#221c1a;border:1px solid #3a312c;border-radius:4px;padding:0 4px 0 10px;transition:border-color .2s} .ds-field:focus-within{border-color:#a39b92;outline:2px solid #d3cec7;outline-offset:2px} .ds-field>svg{flex:none;color:#a39b92} .ds-field input{flex:1;min-width:0;background:transparent;border:0;color:#d3cec7;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:15px;min-height:44px;padding:0;caret-color:#e8692a;outline:none} .ds-field input::placeholder{color:#a39b92}"
+    },
+    {
+      "name": "Video Card",
+      "kind": "card",
+      "refersTo": "thumb-frame",
+      "description": "Bare thumbnail in a 2px dim-grey rim with band and song on the ground.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-thumb\"><span class=\"ds-img\"></span></span><span class=\"ds-names\"><span class=\"ds-artist\">Band Name</span><span class=\"ds-song\">Song Title</span></span></a>",
+      "css": ".ds-card{display:flex;flex-direction:column;width:220px;text-decoration:none;color:#d3cec7;font-family:'Schibsted Grotesk',system-ui,sans-serif} .ds-thumb{position:relative;display:block;aspect-ratio:16/9;padding:2px;border-radius:2px;background:#5e5956} .ds-img{display:block;width:100%;height:100%;border-radius:1px;background:linear-gradient(135deg,#3a312c,#2a2320)} .ds-names{display:block;padding:8px 0 0} .ds-artist{display:block;font-weight:700;font-size:15px;line-height:1.2;letter-spacing:-.005em} .ds-song{display:block;font-size:14px;line-height:1.3;color:#a39b92;margin-top:2px} .ds-card:hover .ds-artist{text-decoration:underline;text-underline-offset:3px} .ds-card:focus-visible{outline:0} .ds-card:focus-visible .ds-thumb{outline:2px solid #d3cec7;outline-offset:3px}"
+    },
+    {
+      "name": "Now Playing Card",
+      "kind": "custom",
+      "refersTo": "tag-now-playing",
+      "description": "The one hot thing: ember inset rim and ember tag on the current card.",
+      "html": "<a class=\"ds-np-card\" href=\"#\"><span class=\"ds-np-thumb\"><span class=\"ds-np-img\"></span><span class=\"ds-np-tag\">NOW PLAYING</span></span><span class=\"ds-np-artist\">Band Name</span><span class=\"ds-np-song\">Song Title</span></a>",
+      "css": ".ds-np-card{display:flex;flex-direction:column;width:220px;text-decoration:none;color:#d3cec7;font-family:'Schibsted Grotesk',system-ui,sans-serif} .ds-np-thumb{position:relative;display:block;aspect-ratio:16/9;padding:2px;border-radius:2px;background:#5e5956;box-shadow:inset 0 0 0 2px #e8692a} .ds-np-img{display:block;width:100%;height:100%;border-radius:1px;background:linear-gradient(135deg,#3a312c,#2a2320)} .ds-np-tag{position:absolute;left:8px;top:8px;background:#e8692a;color:#1b1615;font-size:11px;font-weight:800;letter-spacing:.14em;line-height:1.2;padding:4px 7px 3px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.45)} .ds-np-artist{display:block;padding-top:8px;font-weight:700;font-size:15px;line-height:1.2} .ds-np-song{display:block;font-size:14px;line-height:1.3;color:#a39b92;margin-top:2px} .ds-np-card:focus-visible{outline:0} .ds-np-card:focus-visible .ds-np-thumb{outline:2px solid #d3cec7;outline-offset:3px}"
+    },
+    {
+      "name": "Now Playing Entry",
+      "kind": "custom",
+      "refersTo": "now-playing",
+      "description": "Head of the side column: state label with ember dot, then band and song.",
+      "html": "<div class=\"ds-now\"><p class=\"ds-now-k\">Now playing</p><span class=\"ds-now-artist\">Band Name</span><span class=\"ds-now-song\">Song Title</span></div>",
+      "css": ".ds-now{width:290px;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#d3cec7} .ds-now-k{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#e8692a} .ds-now-k::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#e8692a;margin-right:8px;vertical-align:1px} .ds-now-artist{display:block;font-size:40px;font-weight:800;line-height:1.02;letter-spacing:-.03em;text-wrap:balance} .ds-now-song{display:block;font-size:18px;line-height:1.3;color:#a39b92;margin-top:6px}"
+    },
+    {
+      "name": "Week Head",
+      "kind": "custom",
+      "refersTo": "week-head",
+      "description": "Sticky side-column date for each week, with count and new-since note.",
+      "html": "<div class=\"ds-week\"><h3>Nov 23</h3><p class=\"ds-count\">24 videos</p><p class=\"ds-since\">New since your last visit</p></div>",
+      "css": ".ds-week{width:290px;border-top:1px solid #3a312c;font-family:'Schibsted Grotesk',system-ui,sans-serif} .ds-week h3{margin:14px 0 0;font-size:44px;line-height:.95;font-weight:800;letter-spacing:-.035em;text-transform:uppercase;color:#d3cec7} .ds-count,.ds-since{margin:8px 0 0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#d3cec7} .ds-since{color:#e8692a}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Raku Vessel",
+    "overview": "The page is a fired pot, not a streaming app. A warm soot-black clay ground carries everything; a silver-white glaze appears on exactly two objects, the player frame and the Follow button; ember orange is reserved for the one hot thing, the video that is playing. Everything else stays quiet so the YouTube thumbnails supply the colour. The chrome NEW HEAVINESS wordmark sits top-left as the only metallic flourish, blended into the soot rather than boxed.\n\nDensity is moderate and editorial: a main column of bare thumbnails on the left, a narrow side column on the right that holds what is playing, the follow action, order and search, and, further down, each week's date. Weeks read as a log, newest first; older weeks cool slightly. Type is one family, Schibsted Grotesk, worked hard at the extremes: heavy, tight, uppercase dates and band names against small, tracked labels.\n\nThe world rejects the category's equal-card gallery with chrome everywhere: no tiles behind names, no glossy panels, no crackle texture, no metal-cliché ornament.",
+    "keyCharacteristics": [
+      "Warm soot ground with two faint radial glows, never flat black.",
+      "Silver glaze on two objects only: player frame and Follow button.",
+      "Ember marks only the live state: now-playing rim, tag, dot, and the \"new since your last visit\" note.",
+      "Bare thumbnails in thin dim-grey frames; names sit directly on the ground.",
+      "One typeface, Schibsted Grotesk 400 to 800, with tabular numerals.",
+      "Small radii (1 to 4px); soft, low shadows only under glazed objects."
+    ],
+    "rules": [
+      { "name": "The One Hot Thing Rule", "body": "Ember means \"live now\" or \"new to you\". It never decorates a heading, a button, or a hover state. If two cards wear ember at once, something is wrong.", "section": "colors" },
+      { "name": "The Two Glazes Rule", "body": "Silver glaze appears on the player frame and the Follow button only. A new surface does not earn glaze by being important; it stays on soot.", "section": "colors" },
+      { "name": "The Band First Rule", "body": "The band name is always the heavier line (700 to 800, ash); the song is always lighter and dimmer beneath it.", "section": "typography" },
+      { "name": "The Label Names a Thing Rule", "body": "Tracked uppercase labels name a control, a state, or a count. They never sit above a headline as decoration.", "section": "typography" },
+      { "name": "The Proud Glaze Rule", "body": "Only glazed or ember objects cast a shadow. Soot surfaces separate by tone and 1px soot lines, never by shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the ground soot with its two warm radial glows; set new surfaces on soot-raised or soot-pressed, divided by 1px soot lines.",
+      "Do reserve ember for what is playing and what is new to this visitor.",
+      "Do frame imagery with padding rims (2px frame-grey for thumbnails, 4px glaze-lo for the player) rather than borders or tiles.",
+      "Do set band names heavier and brighter than song titles, in Schibsted Grotesk only.",
+      "Do keep the two-column rhythm (flexible main, 290px side column, 40px gap) for any new section.",
+      "Do keep controls at 44px touch height and the 2px ash focus outline."
+    ],
+    "donts": [
+      "Don't put glaze on anything beyond the player frame and the Follow button.",
+      "Don't use ember on headings, hovers, or decorative accents.",
+      "Don't put tiles, cards, or panels behind thumbnail names; the names sit on the ground.",
+      "Don't add crackle or other surface texture, metal-cliché ornament, or chrome effects beyond the wordmark.",
+      "Don't cast shadows from soot surfaces.",
+      "Don't set a tracked uppercase label above a headline as an eyebrow."
+    ]
+  }
+}

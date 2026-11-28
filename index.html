@@ -16,114 +16,228 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="New Heaviness: the best new heavy music videos">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1b1615">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Archivo is served from this site and preloaded, so a refresh paints in it straight away instead of swapping fonts. */
-@font-face{font-family:"Archivo";font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/archivo-latin.woff2") format("woff2");
+/* Schibsted Grotesk (variable, 400-800) is served from this site and preloaded, so a refresh paints in it straight away. */
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/schibsted-grotesk-latin.woff2") format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Archivo";font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/archivo-latin-ext.woff2") format("woff2");
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-/* Brand: Archivo for text, the chrome gradient from the logo for active states. */
-:root{color-scheme:dark;--bg:#0d0f14;--text:#f2f4f7;--body:#b8bec9;--label:#9aa5b1;--rule:#2a2f38;--steel:#d5dae3;
-  --chrome:linear-gradient(180deg,#fff 0%,#c9d1da 30%,#4b5563 55%,#e8edf2 75%,#8a96a3 100%);
-  --chrome-x:linear-gradient(90deg,#8a96a3 0%,#e8edf2 30%,#fff 50%,#c9d1da 70%,#4b5563 100%)}
+/* Soot, glaze and ember: a warm soot ground, silver glaze only on the player frame and the Follow button,
+   ember only on what's playing and a few small labels. */
+:root{color-scheme:dark;
+  --soot:#1b1615;--soot-2:#221c1a;--soot-3:#2c2522;--soot-line:#3a312c;
+  --glow-1:#2a201b;--glow-2:#201917;
+  --ash:#d3cec7;--ash-2:#a39b92;
+  --glaze:#dedad3;--glaze-lo:#cbc7c0;--ink:#1f1a17;--ink-2:#4b433c;
+  --ember:#e8692a;--on-ember:#1b1615;
+  --thumb-bg:#2a2320;
+  --frame:color-mix(in srgb,var(--glaze-lo) 38%,var(--soot));
+  --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --log-w:290px;--gap:40px;
+  --ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
-::selection{background:#c9d1da;color:var(--bg)}
-:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
-a{color:var(--steel);text-underline-offset:3px}a:hover{color:#fff}
-main{max-width:1040px;margin:0 auto;padding:32px 20px 40px;display:flex;flex-direction:column;gap:24px}
-.intro{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.brand{margin:0;width:100%;max-width:460px}.brand img{display:block;width:100%;height:auto}
-.intro .follow{margin:0;font-size:15px}
+html{background:var(--soot);scrollbar-color:var(--soot-line) var(--soot)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--soot)}
+::-webkit-scrollbar-thumb{background:var(--soot-line);border:3px solid var(--soot);border-radius:8px}
+::selection{background:var(--ash);color:var(--soot)}
+body{margin:0;min-height:100vh;color:var(--ash);font:16px/1.45 var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1200px 600px at 12% -10%,var(--glow-1) 0%,transparent 60%),radial-gradient(900px 700px at 100% 40%,var(--glow-2) 0%,transparent 70%),var(--soot)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ash);outline-offset:3px;border-radius:3px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+
+/* Wordmark: the chrome PNG, blended so its own dark box disappears into the soot. */
+.masthead{padding:30px 0 22px}
+.brand{margin:0;line-height:0}
+.brand img{display:block;width:min(560px,100%);height:auto;margin-left:-37px;mix-blend-mode:lighten}
+
+/* Player and its side column. */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) var(--log-w);gap:var(--gap);align-items:start}
+.player{padding:4px;border-radius:3px;background:var(--glaze-lo);box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
 /* Capped by the window height, so the newest videos start inside the first screen. */
-.player{position:relative;width:100%;max-width:calc(54vh * 16 / 9);align-self:center;aspect-ratio:16/9;background:#000;border:1px solid var(--rule)}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--rule)}
-.label{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--label)}
-h2.label,h3.label{margin:0}
-.since{color:var(--steel)}
-.bar a{font-size:15px}
-.tools{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.sort{display:flex;gap:4px}
-.sort button{font:inherit;font-size:15px;color:var(--label);background:none;border:0;border-bottom:1px solid transparent;padding:0 8px;min-height:44px;cursor:pointer}
-.sort button:hover{color:var(--text)}
-.sort button[aria-pressed="true"],.search-btn[aria-expanded="true"]{color:var(--text);background:var(--chrome-x) bottom/100% 2px no-repeat}
-.search{display:flex;align-items:center}
-.search-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;color:var(--label);background:none;border:0;cursor:pointer}
-.search-btn:hover,.search-btn:focus-visible,.search-btn[aria-expanded="true"]{color:var(--text)}
-.search-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-top:16px}
-.search-box{display:flex;align-items:center;flex:1 1 260px;min-width:0;border-bottom:1px solid var(--steel)}
-.search-box:focus-within{border-bottom-color:#fff;box-shadow:0 1px 0 #fff}
-.search-box input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--text);background:transparent;border:0;outline:0;min-height:44px;padding:0 4px}
-.search-box input::placeholder{color:var(--label)}
-.search-box button{font:inherit;font-size:20px;line-height:1;color:var(--label);background:none;border:0;min-width:36px;min-height:44px;cursor:pointer}
-.search-box button:hover{color:var(--text)}
-.status{margin:0;font-size:15px;color:var(--body)}
-.grid{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 20px}
-.week{grid-column:1/-1;padding-bottom:8px;border-bottom:1px solid var(--rule)}
-.week:not(:first-child){margin-top:20px}
-.card{display:flex;flex-direction:column;gap:10px;min-width:0;text-decoration:none;color:inherit}
-.thumb{position:relative;display:block;aspect-ratio:16/9;background:#161a22;outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .15s}
-.card:hover .thumb img,.card:focus-visible .thumb img{opacity:1}
+.screen{position:relative;aspect-ratio:16/9;max-height:max(300px,calc(100vh - 300px));width:100%;background:#0b0908;border-radius:2px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(31,26,23,.6)}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.log{display:flex;flex-direction:column}
+.entry{border-top:1px solid var(--soot-line);padding:16px 0 18px}
+.entry:first-child{border-top:0;padding-top:0}
+.k{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ash-2);margin:0 0 6px}
+.now .k{color:var(--ember);margin-bottom:10px}
+.now .k::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember);margin-right:8px;vertical-align:1px}
+.now.idle .k{color:var(--ash-2)}.now.idle .k::before{background:var(--ash-2)}
+.now-artist{display:block;font-size:40px;font-weight:800;line-height:1.02;letter-spacing:-.03em;color:var(--ash);text-wrap:balance;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.now-song{display:block;font-size:18px;line-height:1.3;color:var(--ash-2);margin-top:6px;text-wrap:balance;overflow-wrap:anywhere}
+.follow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:4px;text-decoration:none;
+  font-weight:700;font-size:15px;line-height:1.3;background:var(--glaze);color:var(--ink);
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.7);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.follow small{display:block;font-weight:500;font-size:13px;color:var(--ink-2)}
+.follow svg{flex:none}
+.follow:hover{transform:translateY(-1px);box-shadow:0 10px 20px -8px rgba(0,0,0,.8)}
+.all{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;min-height:32px;font-size:15px;font-weight:600;color:var(--ash);text-decoration:none}
+.all span{text-decoration:underline;text-decoration-color:var(--soot-line);text-underline-offset:.28em;transition:text-decoration-color .2s}
+.all:hover span{text-decoration-color:var(--ash)}
+.all svg{flex:none;color:var(--ash-2);transition:transform .25s var(--ease)}
+.all:hover svg{transform:translate(2px,-2px)}
+.sort{display:flex;border:1px solid var(--soot-line);border-radius:4px;padding:3px;gap:3px;background:var(--soot-2)}
+.sort button{flex:1;font:inherit;font-size:15px;font-weight:600;color:var(--ash-2);background:none;border:0;border-radius:2px;min-height:38px;cursor:pointer;transition:background .2s,color .2s}
+.sort button:hover{color:var(--ash)}
+.sort button[aria-pressed="true"]{color:var(--ash);background:var(--soot-3);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.field{display:flex;align-items:center;gap:8px;background:var(--soot-2);border:1px solid var(--soot-line);border-radius:4px;padding:0 4px 0 10px;transition:border-color .2s}
+.field:focus-within{border-color:var(--ash-2);outline:2px solid var(--ash);outline-offset:2px}
+.field>svg{flex:none;color:var(--ash-2)}
+.field input{flex:1;min-width:0;background:transparent;border:0;color:var(--ash);font:inherit;font-size:15px;min-height:44px;padding:0;caret-color:var(--ember);outline:none}
+.field input::placeholder{color:var(--ash-2)}
+.clear{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;color:var(--ash-2);background:none;border:0;border-radius:3px;cursor:pointer}
+.clear:hover{color:var(--ash);background:var(--soot-3)}
+.status{font-size:13px;color:var(--ash-2);margin:8px 0 0}.status:empty{display:none}
+.status a{color:var(--ash)}
+
+/* Weeks: the thumbnails on the left, the week's date in a narrow side column on the right. */
+.weeks{margin-top:44px;padding-bottom:64px}
+.week{display:grid;grid-template-columns:minmax(0,1fr) var(--log-w);gap:var(--gap);margin-bottom:56px}
+.week-head{position:sticky;top:24px;align-self:start;grid-column:2;grid-row:1;border-top:1px solid var(--soot-line)}
+.week-head h3{margin:14px 0 0;font-size:44px;line-height:.95;font-weight:800;letter-spacing:-.035em;text-transform:uppercase;color:var(--ash)}
+.week.flat .week-head h3{font-size:34px;text-wrap:balance}
+.week.cold .week-head h3{color:var(--ash-2)}
+.count,.since{margin:8px 0 0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.since{color:var(--ember)}
+.grid{grid-column:1;grid-row:1;list-style:none;margin:0;padding:0;display:grid;gap:22px 12px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.week.hot .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid li{min-width:0}
+.grid li.lead{grid-column:span 2;grid-row:span 2}
+.card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:var(--ash)}
+/* Bare thumbnails in a thin flat frame like the player's; the names sit on the page ground. */
+.thumb{position:relative;display:block;aspect-ratio:16/9;padding:2px;border-radius:2px;background:var(--frame)}
+.thumb img{position:absolute;top:2px;left:2px;display:block;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;border-radius:1px;background:var(--thumb-bg)}
+.thumb::after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;transition:box-shadow .4s var(--ease)}
+.names{display:block;padding:8px 0 0;min-width:0}
+.artist{display:block;font-weight:700;font-size:15px;line-height:1.2;letter-spacing:-.005em;overflow-wrap:anywhere}
+.song{display:block;font-size:14px;line-height:1.3;color:var(--ash-2);margin-top:2px;overflow-wrap:anywhere}
+.lead .artist{font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.lead .song{font-size:18px}
+.lead .names{padding-top:12px}
+.card:hover .artist{text-decoration:underline;text-underline-offset:3px}
 .card:focus-visible{outline:0}
-.card:focus-visible .thumb{outline-color:var(--steel)}
-/* Now playing: a thin chrome ring around the thumbnail. */
-.card[aria-current="true"] .thumb::after{content:"";position:absolute;inset:-5px;padding:2px;background:var(--chrome);pointer-events:none;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.card[aria-current="true"] .thumb img{opacity:1}
-.meta{display:flex;flex-direction:column;gap:2px;min-width:0}
-.artist,.song{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.artist{font-size:16px;font-weight:600;color:var(--text)}
-.song{font-size:15px;color:var(--body)}
-.more-wrap{display:flex;justify-content:center;margin-top:28px}
-.more{font:inherit;font-size:15px;color:var(--text);background:transparent;border:1px solid #5b6673;padding:10px 22px;min-height:44px;cursor:pointer}
-.more:hover{border-color:var(--steel)}
-.skel{display:flex;flex-direction:column;gap:10px}
-.skel .thumb{background:#161a22}
-.skel .meta i{display:block;height:12px;margin:5px 0;background:#161a22}
-.skel .meta i:first-child{width:55%}.skel .meta i:last-child{width:80%}
+.card:focus-visible .thumb{outline:2px solid var(--ash);outline-offset:3px}
+/* Cooling: older weeks lose a little colour. */
+.week.cold .thumb img{filter:saturate(.78)}
+/* Now playing: an ember rim and a tag on the thumbnail, the one hot thing on the page. */
+.np{display:none;position:absolute;left:8px;top:8px;z-index:1;background:var(--ember);color:var(--on-ember);font-size:11px;font-weight:800;letter-spacing:.14em;line-height:1.2;padding:4px 7px 3px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.card[aria-current="true"] .np{display:block}
+.card[aria-current="true"] .thumb::after{box-shadow:inset 0 0 0 2px var(--ember)}
+.card[aria-current="true"] .thumb img{filter:none}
+.more-wrap{display:flex}
+.more{font:inherit;font-size:15px;font-weight:600;color:var(--ash);background:var(--soot-2);border:1px solid var(--soot-line);border-radius:4px;padding:12px 18px;min-height:44px;cursor:pointer;transition:border-color .2s,background .2s}
+.more:hover{border-color:var(--ash-2);background:var(--soot-3)}
+.notice{margin:0;padding:8px 0 40px;font-size:16px;color:var(--ash-2);max-width:60ch}
+.notice a{color:var(--ash)}
+/* Placeholders while songs.json loads (first visit only). */
+.skel-bar{display:block;height:12px;margin:6px 0;border-radius:2px;background:var(--soot-3)}
+.skel .thumb::before{content:"";position:absolute;inset:2px;background:var(--thumb-bg);border-radius:1px}
+.skel .names .skel-bar:first-child{width:60%}.skel .names .skel-bar:last-child{width:85%}
+.skel-date{display:block;height:36px;width:70%;margin-top:14px;border-radius:2px;background:var(--soot-3)}
 @media (prefers-reduced-motion:no-preference){.skel{animation:skel 1.4s ease-in-out infinite alternate}}
 @keyframes skel{to{opacity:.45}}
-.notice{margin:24px 0 0;font-size:16px;color:var(--body)}
-/* Phones: compact rows (thumbnail beside the names), so a week isn't a page-long scroll. */
-@media (max-width:599px){
-  .grid{grid-template-columns:1fr;gap:14px}
-  .week:not(:first-child){margin-top:14px}
-  .card,.skel{flex-direction:row;align-items:center;gap:14px}
-  .card .thumb,.skel .thumb{flex:0 0 44%}
-  .card .meta,.skel .meta{flex:1}
-  .artist,.song{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .artist{font-size:15px}.song{font-size:14px}
+footer{border-top:1px solid var(--soot-line);padding:22px 0 40px;font-size:13px;color:var(--ash-2);display:flex;gap:8px 24px;flex-wrap:wrap}
+footer a{color:var(--ash)}
+
+@media (max-width:1100px){
+  :root{--log-w:240px;--gap:28px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .week.hot .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .week-head h3{font-size:38px}
+  .now-artist{font-size:28px}
 }
-footer{margin-top:12px;font-size:14px}
+/* Phones: player full width, the column under it, compact rows (thumbnail beside the names). */
+@media (max-width:720px){
+  :root{--gap:0px}
+  .wrap{padding:0 16px}
+  .masthead{padding:18px 0 14px}
+  .brand img{margin-left:-24px;width:calc(100% + 24px)}
+  .stage{grid-template-columns:1fr}
+  .player{margin:0 -4px}
+  .screen{max-height:none}
+  .log{margin-top:18px}
+  .entry{padding:10px 0}
+  .now .k{margin-bottom:6px}
+  .now-artist{font-size:22px}
+  .now-song{font-size:16px}
+  .weeks{margin-top:28px}
+  .week{grid-template-columns:1fr;margin-bottom:36px}
+  .week-head{position:static;grid-column:1;grid-row:1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:14px;padding-top:12px}
+  .week-head h3,.week.flat .week-head h3{margin:0;font-size:28px}
+  .count,.since{margin:0;font-size:12px}
+  .skel-date{margin:0;height:26px;width:40%}
+  .grid,.week.hot .grid{grid-column:1;grid-row:2;grid-template-columns:1fr;gap:12px}
+  .grid li.lead{grid-column:auto;grid-row:auto}
+  .card{flex-direction:row;align-items:center}
+  .thumb{width:140px;flex:none}
+  .names,.lead .names{padding:0 0 0 12px;flex:1}
+  .artist,.lead .artist{font-size:15px}
+  .song,.lead .song{font-size:14px}
+  .np{left:5px;top:5px;font-size:10.5px;letter-spacing:.1em;padding:3px 5px 2px}
+  /* Order and Search share one row so the newest videos start inside the first screen. */
+  .log{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+  .log>.entry{grid-column:1 / -1}
+  .log>#sort-entry,.log>#search{grid-column:auto;padding:10px 0;border-top:0}
+  .log>.entry:nth-child(2){border-bottom:1px solid var(--soot-line)}
+  .log>#sort-entry .sort{height:48px}
+  .log>#search .field{height:48px;box-sizing:border-box}
+  #sort-label,#search>.k{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sort button{min-height:40px;padding:0 12px}
+  .log>#search .status{margin-top:6px}
+  .more{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<noscript><style>#now{display:none}</style></noscript>
 </head>
 <body>
-<main>
-<div class="intro">
+<div class="wrap">
+<header class="masthead">
 <h1 class="brand"><img src="header.png" alt="New Heaviness" width="1400" height="260"></h1>
-<p class="follow"><a href="https://www.youtube.com/@newheaviness?sub_confirmation=1">Follow on YouTube</a></p>
+</header>
+<main>
+<div class="stage">
+<div class="player"><div class="screen"><div id="player"></div><noscript><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQJf2JuUxsz0" title="New Heaviness: Latest" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></noscript></div></div>
+<aside class="log" aria-label="Now playing, follow and search">
+<div class="entry now idle" id="now"><p class="k" id="now-label">Up first</p><span class="now-artist" id="now-artist">&nbsp;</span><span class="now-song" id="now-song">&nbsp;</span></div>
+<div class="entry">
+<a class="follow" href="https://www.youtube.com/@newheaviness?sub_confirmation=1"><span>Follow on YouTube<small>@newheaviness</small></span><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><rect x="1" y="1" width="26" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.5 6.2v7.6L18 10z" fill="currentColor"/></svg></a>
+<a class="all" id="all" href="https://www.youtube.com/playlist?list=PLQJf2JuUxsz0"><span id="all-label">Open the playlist on YouTube</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
-<div class="player"><div id="player"></div><noscript><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQJf2JuUxsz0" title="New Heaviness: Latest" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></noscript></div>
-<section aria-labelledby="songs-label">
-<div class="bar"><h2 class="label" id="songs-label">On the playlist<span id="updated"></span></h2><span class="tools"><span class="search" id="search" hidden><button type="button" class="search-btn" id="search-open" aria-label="Search the playlist" aria-expanded="false" aria-controls="search-row" title="Search (/)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></span><span class="sort" role="group" aria-label="Order" id="sort" hidden><button type="button" data-sort="new" aria-pressed="true">New</button><button type="button" data-sort="popular" aria-pressed="false">Popular</button></span><a id="all" href="https://www.youtube.com/playlist?list=PLQJf2JuUxsz0">Open the playlist on YouTube</a></span></div>
-<div class="search-row" id="search-row" hidden><span class="search-box"><input id="q" type="text" placeholder="Band or song" aria-label="Search the playlist by band or song" autocomplete="off" spellcheck="false"><button type="button" id="search-clear" aria-label="Clear search">×</button></span><p class="status" id="status" role="status" aria-live="polite"></p></div>
-<ul class="grid" id="grid" aria-busy="true"></ul>
+<div class="entry" id="sort-entry" hidden><p class="k" id="sort-label">Order</p><div class="sort" role="group" aria-labelledby="sort-label" id="sort"><button type="button" data-sort="new" aria-pressed="true">New</button><button type="button" data-sort="popular" aria-pressed="false">Popular</button></div></div>
+<div class="entry" id="search" role="search" hidden>
+<label class="k" for="q">Search</label>
+<div class="field"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="q" type="text" placeholder="Band or song" aria-label="Search the playlist by band or song" aria-describedby="status" title="Search (/)" autocomplete="off" spellcheck="false"><button type="button" class="clear" id="search-clear" aria-label="Clear search" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</div>
+</aside>
+</div>
+<section class="weeks" aria-labelledby="songs-label">
+<h2 class="visually-hidden" id="songs-label">On the playlist</h2>
+<div id="grid" aria-busy="true"></div>
 <p class="notice" id="notice" role="alert" hidden>Couldn't load the list right now. <a href="https://www.youtube.com/playlist?list=PLQJf2JuUxsz0">Watch the playlist on YouTube</a>, or try again in a minute.</p>
 <div class="more-wrap"><button class="more" id="more" type="button" hidden>Show all</button></div>
 </section>
-<footer><a href="privacy.html">Privacy policy</a></footer>
 </main>
+<footer><span id="updated"></span><a href="privacy.html">Privacy policy</a></footer>
+</div>
 <script>
 (function () {
   var LIST = "PLQJf2JuUxsz0", FIRST = 24;
   var grid = document.getElementById("grid"), more = document.getElementById("more");
-  var all = document.getElementById("all");
-  var sortBox = document.getElementById("sort");
-  var songs = [], items = [], shownSongs = 0, totalSongs = 0, next = 0, mode = "new", query = "", nowId = "";
+  var all = document.getElementById("all-label");
+  var sortBox = document.getElementById("sort"), sortEntry = document.getElementById("sort-entry");
+  var nowBox = document.getElementById("now"), nowLabel = document.getElementById("now-label");
+  var nowArtist = document.getElementById("now-artist"), nowSong = document.getElementById("now-song");
+  var songs = [], byId = {}, items = [], shownSongs = 0, totalSongs = 0, next = 0, mode = "new", query = "", nowId = "";
+  var newest = "", curList = null, curHot = false, curFirst = false, secN = 0;
 
   // "New since your last visit": the newest date this browser saw before this visit. It's kept for the
   // whole browser session, so reloading doesn't clear the marks. Only stored in this browser.
@@ -132,8 +246,8 @@ footer{margin-top:12px;font-size:14px}
     since = sessionStorage.getItem("nh-since");
     if (since === null) { since = localStorage.getItem("nh-seen") || ""; sessionStorage.setItem("nh-since", since); }
   } catch (e) { since = ""; }
-  var search = document.getElementById("search"), openBtn = document.getElementById("search-open");
-  var box = document.getElementById("search-row"), input = document.getElementById("q");
+  var search = document.getElementById("search"), input = document.getElementById("q");
+  var clearBtn = document.getElementById("search-clear");
   var status = document.getElementById("status");
 
   // Lowercase without accents, so "touche" finds "Touché Amoré".
@@ -159,7 +273,7 @@ footer{margin-top:12px;font-size:14px}
 
   function byViews(a, b) { return (b.vpd || 0) - (a.vpd || 0) || a.pos - b.pos; }
 
-  // The grid's contents for the current order: song entries, plus week headings for New.
+  // The list's contents for the current order: song entries, plus week headings for New.
   // With a search, only the matching songs (and the weeks that have any).
   function build(all) {
     var list = all || !query ? songs : songs.filter(function (s) { return s.key.indexOf(query) >= 0; });
@@ -178,26 +292,51 @@ footer{margin-top:12px;font-size:14px}
       var group = weeks[k].sort(function (a, b) { return (a.pos === 0 ? -1 : b.pos === 0 ? 1 : byViews(a, b)); });
       var first = group.reduce(function (m, s) { return s.added < m ? s.added : m; }, group[0].added);
       var latest = group.reduce(function (m, s) { return s.added > m ? s.added : m; }, group[0].added);
-      out.push({ heading: "Added " + day(first) + " · " + group.length + (group.length === 1 ? " video" : " videos"),
+      out.push({ heading: true, key: k, date: day(first), count: group.length + (group.length === 1 ? " video" : " videos"),
                  fresh: !!since && latest > since });
       group.forEach(function (s) { out.push({ song: s }); });
     });
     return out;
   }
 
-  function card(s) {
-    var li = el("li"), a = el("a", "card"), thumb = el("span", "thumb"), img = el("img"), meta = el("span", "meta");
+  function card(s, lead) {
+    var li = el("li", lead ? "lead" : ""), a = el("a", "card"), thumb = el("span", "thumb"), img = el("img"), names = el("span", "names");
     a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(s.id) + "&list=" + LIST;
     a.dataset.pos = s.pos; a.dataset.id = s.id;
     if (s.id === nowId) a.setAttribute("aria-current", "true");
     a.setAttribute("aria-label", "Play " + s.artist + " – " + s.song);
-    img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(s.id) + "/mqdefault.jpg";
-    img.alt = ""; img.loading = "lazy"; img.width = 320; img.height = 180;
+    img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(s.id) + (lead ? "/hqdefault.jpg" : "/mqdefault.jpg");
+    img.alt = ""; img.loading = lead ? "eager" : "lazy"; img.width = 320; img.height = 180;
     thumb.appendChild(img);
-    meta.appendChild(el("span", "artist", s.artist));
-    meta.appendChild(el("span", "song", s.song));
-    a.appendChild(thumb); a.appendChild(meta); li.appendChild(a);
+    thumb.appendChild(el("span", "np", "Now playing")).setAttribute("aria-hidden", "true");
+    names.appendChild(el("span", "artist", s.artist));
+    names.appendChild(el("span", "song", s.song));
+    a.appendChild(thumb); a.appendChild(names); li.appendChild(a);
     return li;
+  }
+
+  // A week (or, for Popular and lists without dates, the one section): the grid on the left,
+  // the date and count in the side column on the right.
+  function section(it, frag) {
+    var sec = el("section", "week"), head = el("div", "week-head"), h = el("h3"), list = el("ul", "grid");
+    h.id = "wk-" + (++secN);
+    sec.setAttribute("aria-labelledby", h.id);
+    curHot = false;
+    if (it) {
+      curHot = it.key === newest;
+      sec.className += curHot ? " hot" : " cold";
+      h.appendChild(el("span", "visually-hidden", "Added "));
+      h.appendChild(document.createTextNode(it.date));
+      head.appendChild(h);
+      head.appendChild(el("p", "count", it.count));
+      if (it.fresh) head.appendChild(el("p", "since", "New since your last visit"));
+    } else {
+      sec.className += " flat";
+      h.textContent = mode === "popular" ? "Most viewed" : "On the playlist";
+      head.appendChild(h);
+    }
+    sec.appendChild(head); sec.appendChild(list); frag.appendChild(sec);
+    curList = list; curFirst = true;
   }
 
   // Adds entries until `limit` songs are showing (a heading is added with the songs under it).
@@ -206,12 +345,12 @@ footer{margin-top:12px;font-size:14px}
     while (next < items.length) {
       var it = items[next];
       if (shownSongs >= limit) break;
-      if (it.heading) {
-        var li = el("li", "week"), h = el("h3", "label", it.heading);
-        if (it.fresh) h.appendChild(el("span", "since", " · New since your last visit"));
-        li.appendChild(h); frag.appendChild(li);
-      } else {
-        frag.appendChild(card(it.song));
+      if (it.heading) section(it, frag);
+      else {
+        if (!curList) section(null, frag);
+        // The newest week's featured video (first on the playlist) is the big one.
+        curList.appendChild(card(it.song, curHot && curFirst && it.song.pos === 0));
+        curFirst = false;
         shownSongs++;
       }
       next++;
@@ -220,9 +359,10 @@ footer{margin-top:12px;font-size:14px}
     more.hidden = shownSongs >= totalSongs;
   }
 
-  // Redraws the grid for the current order and search. The player's queue is left alone.
+  // Redraws the list for the current order and search. The player's queue is left alone.
   function draw() {
     grid.textContent = "";
+    curList = null;
     items = build(); next = 0; shownSongs = 0;
     totalSongs = items.filter(function (it) { return it.song; }).length;
     if (query) {
@@ -257,15 +397,13 @@ footer{margin-top:12px;font-size:14px}
     queue();
   }
 
-  // The search opens as its own row under the header, so nothing in the header moves.
-  function openSearch() {
-    box.hidden = false; openBtn.setAttribute("aria-expanded", "true"); input.focus();
-  }
+  function focusSearch() { input.focus(); input.select(); }
 
-  function closeSearch() {
-    input.value = ""; box.hidden = true; openBtn.setAttribute("aria-expanded", "false");
+  // Esc or the clear button: empty the search and show the whole list again.
+  function clearSearch() {
+    input.value = ""; clearBtn.hidden = true;
     if (query) { query = ""; draw(); }
-    openBtn.focus();
+    input.focus();
   }
 
   // The player plays in the order on screen, through the YouTube IFrame API.
@@ -275,6 +413,15 @@ footer{margin-top:12px;font-size:14px}
   // The whole list in the current order, whatever the search shows: a match plays on into the rest.
   function order() {
     return build(true).filter(function (it) { return it.song; }).map(function (it) { return it.song.id; });
+  }
+
+  // The side column: what's playing, or (before anything has played) the video the player starts with.
+  function showNow(id, playing) {
+    var s = byId[id];
+    if (!s) return;
+    nowBox.classList.toggle("idle", !playing);
+    nowLabel.textContent = playing ? "Now playing" : "Up first";
+    nowArtist.textContent = s.artist; nowSong.textContent = s.song;
   }
 
   // Without the API (blocked or slow), a plain embed with the same order.
@@ -290,11 +437,13 @@ footer{margin-top:12px;font-size:14px}
     }
     frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(ids[0]) + "?playlist=" +
       ids.slice(0, MAX_QUEUE).map(encodeURIComponent).join(",") + (autoplay ? "&autoplay=1" : "");
+    if (!nowId) showNow(ids[0], false);
   }
 
   function cue(ids, at, autoplay) {
     playWhenCued = autoplay;
     yt.cuePlaylist(ids, 0, at || 0);
+    if (!nowId) showNow(ids[0], false);
     // In case the player reports no "cued" state (e.g. the same list again).
     if (autoplay) setTimeout(function () { if (playWhenCued) { playWhenCued = false; yt.playVideo(); } }, 1500);
   }
@@ -313,6 +462,7 @@ footer{margin-top:12px;font-size:14px}
   function mark(id) {
     if (!id) return;
     nowId = id;
+    showNow(id, true);
     var cur = grid.querySelector('[aria-current="true"]');
     if (cur) cur.removeAttribute("aria-current");
     Array.prototype.some.call(grid.querySelectorAll("a.card"), function (a) {
@@ -339,6 +489,7 @@ footer{margin-top:12px;font-size:14px}
 
   // Without songs.json the player still offers the whole playlist, in YouTube's own order.
   function playlistOnly() {
+    nowBox.hidden = true;
     if (ytReady) { yt.cuePlaylist({ listType: "playlist", list: LIST }); return; }
     if (!fallback) return;
     var frame = document.getElementById("player"), f = document.createElement("iframe");
@@ -381,23 +532,32 @@ footer{margin-top:12px;font-size:14px}
     e.preventDefault();
     play(songs[+a.dataset.pos].id);
     mark(a.dataset.id);
-    document.querySelector(".player").scrollIntoView({ behavior: "smooth", block: "center" });
+    // Bring the player into view: always on phones, on wider screens only when it's mostly scrolled away.
+    var p = document.querySelector(".player"), r = p.getBoundingClientRect();
+    var seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+    if (matchMedia("(max-width:720px)").matches || seen < r.height * 0.6) {
+      var calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      p.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    }
   });
 
   more.addEventListener("click", function () { render(songs.length); });
 
-  openBtn.addEventListener("click", function () { if (box.hidden) openSearch(); else closeSearch(); });
-  document.getElementById("search-clear").addEventListener("click", closeSearch);
+  clearBtn.addEventListener("click", clearSearch);
   input.addEventListener("input", function () {
+    clearBtn.hidden = !input.value;
     var q = fold(input.value.trim());
     if (q !== query) { query = q; draw(); }
   });
-  input.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSearch(); });
+  input.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (input.value) clearSearch(); else input.blur();
+  });
   document.addEventListener("keydown", function (e) {
     var t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
     if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !search.hidden) {
       e.preventDefault();
-      openSearch();
+      focusSearch();
     }
   });
 
@@ -412,15 +572,19 @@ footer{margin-top:12px;font-size:14px}
     songs = list;
     loaded = true;
     grid.removeAttribute("aria-busy");
-    songs.forEach(function (s, i) { s.pos = i; s.key = fold(s.artist + "\n" + s.song); });
+    byId = {};
+    songs.forEach(function (s, i) { s.pos = i; s.key = fold(s.artist + "\n" + s.song); byId[s.id] = s; });
     var seen = songs.reduce(function (m, s) { return s.added && s.added > m ? s.added : m; }, "");
+    newest = seen ? weekOf(seen) : "";
     try { if (seen) localStorage.setItem("nh-seen", seen); } catch (e) {}
     search.hidden = false;
     more.textContent = "Show all " + songs.length;
     all.textContent = "All " + songs.length + " on YouTube";
-    document.getElementById("updated").textContent = d.updated ? " · Updated " + day(d.updated) : "";
-    sortBox.hidden = songs[0].vpd === undefined;
+    document.getElementById("updated").textContent = d.updated ? "Updated " + day(d.updated) : "";
+    sortEntry.hidden = songs[0].vpd === undefined;
+    if (sortEntry.hidden) mode = "new";
     show(mode);
+    if (nowId) showNow(nowId, true);
     return true;
   }
 
@@ -428,14 +592,15 @@ footer{margin-top:12px;font-size:14px}
 
   // Placeholder cards while songs.json loads (first visit only).
   if (!loaded) (function () {
-    var frag = document.createDocumentFragment();
+    var sec = el("section", "week hot"), head = el("div", "week-head"), list = el("ul", "grid");
+    sec.setAttribute("aria-hidden", "true");
+    head.appendChild(el("span", "skel skel-date"));
     for (var i = 0; i < 8; i++) {
-      var li = el("li", "skel"), thumb = el("span", "thumb"), meta = el("span", "meta");
-      li.setAttribute("aria-hidden", "true");
-      meta.appendChild(el("i")); meta.appendChild(el("i"));
-      li.appendChild(thumb); li.appendChild(meta); frag.appendChild(li);
+      var li = el("li", "skel"), c = el("span", "card"), names = el("span", "names");
+      names.appendChild(el("i", "skel-bar")); names.appendChild(el("i", "skel-bar"));
+      c.appendChild(el("span", "thumb")); c.appendChild(names); li.appendChild(c); list.appendChild(li);
     }
-    grid.appendChild(frag);
+    sec.appendChild(head); sec.appendChild(list); grid.appendChild(sec);
   })();
 
   function fail() {
