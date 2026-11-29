@@ -449,6 +449,15 @@ footer a{color:var(--ash)}
 
   // The player plays in the order on screen, through the YouTube IFrame API.
   // A queue holds at most 200 videos, so it starts from the chosen video.
+  // A shared link (#v=<video id>) opens with that video in the player.
+  function linkedId() { var m = /^#v=([\w-]{11})$/.exec(location.hash); return m ? m[1] : ""; }
+  var linked = linkedId();
+  // The address follows what's playing, so it can be copied and shared.
+  function setLink(id) {
+    if (!id || !history.replaceState || location.hash === "#v=" + id) return;
+    try { history.replaceState(null, "", "#v=" + id); } catch (e) {}
+  }
+
   var MAX_QUEUE = 200, yt = null, ytReady = false, playWhenCued = false, fallback = false, failed = false;
 
   // The whole list in the current order, whatever the search shows: a match plays on into the rest.
@@ -508,7 +517,8 @@ footer a{color:var(--ash)}
   // Moves the highlight to the card of the video that is playing (if it's on screen).
   function mark(id) {
     if (!id) return;
-    nowId = id;
+    nowId = id; linked = "";
+    setLink(id);
     showNow(id, true);
     var cur = grid.querySelector('[aria-current="true"]');
     if (cur) cur.removeAttribute("aria-current");
@@ -527,9 +537,11 @@ footer a{color:var(--ash)}
     if (failed) { playlistOnly(); return; }
     if (!items.length) return;
     var ids = order();
-    if (!ytReady) { if (fallback) embed(ids, false); return; }
+    // Before anything plays, the queue starts at the shared video (if there is one).
+    var start = linked && byId[linked] ? Math.max(0, ids.indexOf(linked)) : 0;
+    if (!ytReady) { if (fallback) embed(ids.slice(start), false); return; }
     var state = yt.getPlayerState();
-    if (state !== 1 && state !== 2 && state !== 3) { cue(ids.slice(0, MAX_QUEUE), 0, false); return; }
+    if (state !== 1 && state !== 2 && state !== 3) { cue(ids.slice(start, start + MAX_QUEUE), 0, false); return; }
     var current = currentId(), i = Math.max(0, ids.indexOf(current));
     cue(ids.slice(i, i + MAX_QUEUE), yt.getCurrentTime() || 0, state !== 2);
   }
@@ -615,6 +627,12 @@ footer a{color:var(--ash)}
   function nudgeDone() { nudgeOff = true; nudge.hidden = true; try { localStorage.setItem("nh-nudge", "off"); } catch (e) {} }
   document.getElementById("nudge-x").addEventListener("click", nudgeDone);
   document.getElementById("nudge-follow").addEventListener("click", function () { setTimeout(nudgeDone, 0); });
+
+  // A link pasted into the address bar of an open page plays that video.
+  window.addEventListener("hashchange", function () {
+    var id = linkedId();
+    if (id && byId[id] && id !== nowId) { play(id); mark(id); }
+  });
 
   more.addEventListener("click", function () { render(songs.length); });
 
