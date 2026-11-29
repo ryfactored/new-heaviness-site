@@ -67,15 +67,17 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 /* Capped by the window height, so the newest videos start inside the first screen. */
 .screen{position:relative;aspect-ratio:16/9;max-height:max(300px,calc(100vh - 300px));width:100%;background:#0b0908;border-radius:2px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(31,26,23,.6)}
 .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-/* After a video ends: a quiet line under the player inviting a follow. */
-.nudge{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:15px;line-height:1.35;color:var(--ash-2)}
+/* After a video ends: a quiet line under the player inviting a follow. It sits in the gap below the
+   player without taking space, so nothing moves when it appears. Phones skip it: Follow sits right below. */
+.playcol{position:relative}
+.nudge{position:absolute;left:0;right:0;top:100%;display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:15px;line-height:1.35;color:var(--ash-2)}
 .nudge p{margin:0;flex:1;min-width:0}
 .nudge a{color:var(--ash);font-weight:700}
-@media (max-width:720px){.nudge .wide{display:none}}
+@media (max-width:720px){.nudge{display:none!important}}
 .nudge .x{flex:none;display:grid;place-items:center;width:32px;height:32px;margin:-6px -6px -6px 0;padding:0;border:0;border-radius:50%;background:none;color:var(--ash-2);cursor:pointer}
 .nudge .x:hover{color:var(--ash);background:var(--soot-3)}
 @media (prefers-reduced-motion:no-preference){.nudge{animation:nudge .5s var(--ease)}}
-@keyframes nudge{from{opacity:0;transform:translateY(-4px)}}
+@keyframes nudge{from{opacity:0}}
 .log{display:flex;flex-direction:column}
 .entry{border-top:1px solid var(--soot-line);padding:16px 0 18px}
 .entry:first-child{border-top:0;padding-top:0}
@@ -83,7 +85,8 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .now .k{color:var(--ember);margin-bottom:10px}
 .now .k::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember);margin-right:8px;vertical-align:1px}
 .now.idle .k{color:var(--ash-2)}.now.idle .k::before{background:var(--ash-2)}
-.now-artist{display:block;font-size:40px;font-weight:800;line-height:1.02;letter-spacing:-.03em;color:var(--ash);text-wrap:balance;overflow-wrap:anywhere;
+/* A band name too long for the column is set smaller (fitArtist) rather than broken mid-word. */
+.now-artist{display:block;font-size:40px;font-weight:800;line-height:1.02;letter-spacing:-.03em;color:var(--ash);text-wrap:balance;overflow-wrap:normal;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .now-song{display:block;font-size:18px;line-height:1.3;color:var(--ash-2);margin-top:6px;text-wrap:balance;overflow-wrap:anywhere}
 /* Share: an icon at the end of the "Now playing" line; says "Link copied" beside it when used. */
@@ -95,15 +98,15 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .share .said{order:-1;color:var(--ash)}
 .follow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:4px;text-decoration:none;
   font-weight:700;font-size:15px;line-height:1.3;background:var(--glaze);color:var(--ink);
-  box-shadow:0 6px 14px -6px rgba(0,0,0,.7);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.7);transition:background-color .2s,box-shadow .25s var(--ease)}
 .follow small{display:block;font-weight:500;font-size:13px;color:var(--ink-2)}
 .follow svg{flex:none}
-.follow:hover{transform:translateY(-1px);box-shadow:0 10px 20px -8px rgba(0,0,0,.8)}
+.follow:hover{background:color-mix(in srgb,var(--glaze) 60%,#fff);box-shadow:0 10px 20px -8px rgba(0,0,0,.8)}
 .all{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;min-height:32px;font-size:15px;font-weight:600;color:var(--ash);text-decoration:none}
 .all span{text-decoration:underline;text-decoration-color:var(--soot-line);text-underline-offset:.28em;transition:text-decoration-color .2s}
 .all:hover span{text-decoration-color:var(--ash)}
-.all svg{flex:none;color:var(--ash-2);transition:transform .25s var(--ease)}
-.all:hover svg{transform:translate(2px,-2px)}
+.all svg{flex:none;color:var(--ash-2);transition:color .2s}
+.all:hover svg{color:var(--ash)}
 .sort{display:flex;border:1px solid var(--soot-line);border-radius:4px;padding:3px;gap:3px;background:var(--soot-2)}
 .sort button{flex:1;font:inherit;font-size:15px;font-weight:600;color:var(--ash-2);background:none;border:0;border-radius:2px;min-height:38px;cursor:pointer;transition:background .2s,color .2s}
 .sort button:hover{color:var(--ash)}
@@ -239,7 +242,7 @@ footer a{color:var(--ash)}
 <main>
 <div class="stage">
 <div class="playcol"><div class="player"><div class="screen"><div id="player"></div><noscript><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQJf2JuUxsz0" title="New Heaviness: Latest" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></noscript></div></div>
-<div class="nudge" id="nudge" hidden><p>Enjoying these? <a href="https://www.youtube.com/@newheaviness?sub_confirmation=1" id="nudge-follow">Follow<span class="wide"> New Heaviness</span> on YouTube</a></p><button type="button" class="x" id="nudge-x" aria-label="Dismiss"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+<div class="nudge" id="nudge" hidden><p>Enjoying these? <a href="https://www.youtube.com/@newheaviness?sub_confirmation=1" id="nudge-follow">Follow<span class="wide"> New Heaviness</span> on YouTube</a></p><button type="button" class="x" id="nudge-x" aria-label="Dismiss follow suggestion"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
 </div>
 <aside class="log" aria-label="Now playing, follow and search">
 <div class="entry now idle" id="now"><div class="now-top"><p class="k" id="now-label">Up first</p><button type="button" class="share" id="share" title="Share this video" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" id="share-label" aria-live="polite">Share</span></button></div><span class="now-artist" id="now-artist">&nbsp;</span><span class="now-song" id="now-song">&nbsp;</span></div>
@@ -479,12 +482,29 @@ footer a{color:var(--ash)}
   }
 
   // The side column: what's playing, or (before anything has played) the video the player starts with.
+  // Steps the band name down until its longest word fits the column and it fits in three lines.
+  // Only if even 18px can't fit does a word break.
+  function fitArtist() {
+    var el = nowArtist;
+    el.style.fontSize = ""; el.style.overflowWrap = "";
+    var size = parseFloat(getComputedStyle(el).fontSize);
+    // (Heavy glyphs overhang the line box by a few px, so a hidden fourth line is what counts.)
+    while (size > 18 && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + size * 0.4)) {
+      size -= 2; el.style.fontSize = size + "px";
+    }
+    if (el.scrollWidth > el.clientWidth + 1) el.style.overflowWrap = "anywhere";
+  }
+  var fitTimer = 0;
+  window.addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitArtist, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitArtist);
+
   function showNow(id, playing) {
     var s = byId[id];
     if (!s) return;
     nowBox.classList.toggle("idle", !playing);
     nowLabel.textContent = playing ? "Now playing" : "Up first";
     nowArtist.textContent = s.artist; nowSong.textContent = s.song;
+    fitArtist();
     shareId = id; shareBtn.hidden = false;
     if (playing) {
       hasPlayed = true;
