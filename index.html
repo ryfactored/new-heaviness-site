@@ -193,6 +193,19 @@ footer a{color:var(--ash)}
   .log>#search .status{margin-top:6px}
   .more{width:100%}
 }
+/* Phone now-playing bar: keeps your place in the list; tap to go back up to the player. */
+.nowbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;width:100%;margin:0;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));font:inherit;text-align:left;color:var(--ash);cursor:pointer;
+  background:var(--soot-2);border:0;border-top:1px solid var(--soot-line);box-shadow:0 -8px 20px -10px rgba(0,0,0,.7)}
+.nowbar[hidden]{display:none}
+.nowbar .nb-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ember)}
+.nowbar .nb-text{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.nowbar .nb-k{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ember)}
+.nowbar .nb-a{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nowbar .nb-s{font-size:13px;color:var(--ash-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nowbar svg{flex:none;color:var(--ash-2)}
+@media (min-width:721px){.nowbar{display:none!important}}
+@media (max-width:720px){body{padding-bottom:84px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <noscript><style>#now{display:none}</style></noscript>
@@ -226,6 +239,7 @@ footer a{color:var(--ash)}
 <div class="more-wrap"><button class="more" id="more" type="button" hidden>Show all</button></div>
 </section>
 </main>
+<button type="button" class="nowbar" id="nowbar" hidden><span class="nb-dot" aria-hidden="true"></span><span class="nb-text"><span class="nb-k">Now playing</span><span class="nb-a" id="nowbar-artist"></span><span class="nb-s" id="nowbar-song"></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, go to the player</span></span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <footer><span id="updated"></span><a href="privacy.html">Privacy policy</a></footer>
 </div>
 <script>
@@ -438,6 +452,12 @@ footer a{color:var(--ash)}
     nowBox.classList.toggle("idle", !playing);
     nowLabel.textContent = playing ? "Now playing" : "Up first";
     nowArtist.textContent = s.artist; nowSong.textContent = s.song;
+    if (playing) {
+      hasPlayed = true;
+      document.getElementById("nowbar-artist").textContent = s.artist;
+      document.getElementById("nowbar-song").textContent = s.song;
+      updateBar();
+    }
   }
 
   // Without the API (blocked or slow), a plain embed with the same order.
@@ -548,14 +568,28 @@ footer a{color:var(--ash)}
     e.preventDefault();
     play(songs[+a.dataset.pos].id);
     mark(a.dataset.id);
-    // Bring the player into view: always on phones, on wider screens only when it's mostly scrolled away.
-    var p = document.querySelector(".player"), r = p.getBoundingClientRect();
+    // Phones keep their place in the list: the now-playing bar at the bottom leads back to the player.
+    // Wider screens bring the player into view only when it's mostly scrolled away.
+    if (phone.matches) return;
+    var p = playerBox, r = p.getBoundingClientRect();
     var seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
-    if (matchMedia("(max-width:720px)").matches || seen < r.height * 0.6) {
-      var calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-      p.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
-    }
+    if (seen < r.height * 0.6) toPlayer();
   });
+
+  function toPlayer() {
+    var calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    playerBox.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+  }
+
+  // Phone now-playing bar: shown while something has played and the player is off screen.
+  var phone = matchMedia("(max-width:720px)"), playerBox = document.querySelector(".player");
+  var bar = document.getElementById("nowbar"), playerVisible = true, hasPlayed = false;
+  function updateBar() { if (!bar) return; bar.hidden = !(phone.matches && hasPlayed && !playerVisible); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { playerVisible = es[0].isIntersecting; updateBar(); }, { threshold: 0.25 }).observe(playerBox);
+  }
+  if (phone.addEventListener) phone.addEventListener("change", updateBar);
+  bar.addEventListener("click", toPlayer);
 
   more.addEventListener("click", function () { render(songs.length); });
 
