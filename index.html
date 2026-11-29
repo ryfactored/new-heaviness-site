@@ -81,6 +81,13 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .now-artist{display:block;font-size:40px;font-weight:800;line-height:1.02;letter-spacing:-.03em;color:var(--ash);text-wrap:balance;overflow-wrap:anywhere;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .now-song{display:block;font-size:18px;line-height:1.3;color:var(--ash-2);margin-top:6px;text-wrap:balance;overflow-wrap:anywhere}
+/* Share: an icon at the end of the "Now playing" line; says "Link copied" beside it when used. */
+.now-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.now .now-top .k{margin:0}
+.share{flex:none;display:inline-flex;align-items:center;gap:8px;margin:-9px -9px -9px 0;padding:9px;border:0;border-radius:18px;background:none;font:600 13px var(--font);color:var(--ash-2);cursor:pointer;transition:color .2s,background-color .2s}
+@media (hover:hover){.share:hover{color:var(--ash);background:var(--soot-3)}}
+.share svg{width:18px;height:18px}
+.share .said{order:-1;color:var(--ash)}
 .follow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:4px;text-decoration:none;
   font-weight:700;font-size:15px;line-height:1.3;background:var(--glaze);color:var(--ink);
   box-shadow:0 6px 14px -6px rgba(0,0,0,.7);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
@@ -173,7 +180,7 @@ footer a{color:var(--ash)}
   .screen{max-height:none}
   .log{margin-top:18px}
   .entry{padding:10px 0}
-  .now .k{margin-bottom:6px}
+  .now .k{margin-bottom:6px}.now-top{margin-bottom:6px}
   .now-artist{font-size:22px}
   .now-song{font-size:16px}
   .weeks{margin-top:28px}
@@ -230,7 +237,7 @@ footer a{color:var(--ash)}
 <div class="nudge" id="nudge" hidden><p>Enjoying these? <a href="https://www.youtube.com/@newheaviness?sub_confirmation=1" id="nudge-follow">Follow<span class="wide"> New Heaviness</span> on YouTube</a></p><button type="button" class="x" id="nudge-x" aria-label="Dismiss"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
 </div>
 <aside class="log" aria-label="Now playing, follow and search">
-<div class="entry now idle" id="now"><p class="k" id="now-label">Up first</p><span class="now-artist" id="now-artist">&nbsp;</span><span class="now-song" id="now-song">&nbsp;</span></div>
+<div class="entry now idle" id="now"><div class="now-top"><p class="k" id="now-label">Up first</p><button type="button" class="share" id="share" title="Share this video" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 7.1l4.8-2.7M5.6 8.9l4.8 2.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden" id="share-label" aria-live="polite">Share</span></button></div><span class="now-artist" id="now-artist">&nbsp;</span><span class="now-song" id="now-song">&nbsp;</span></div>
 <div class="entry">
 <a class="follow" href="https://www.youtube.com/@newheaviness?sub_confirmation=1"><span>Follow on YouTube<small>@newheaviness</small></span><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><rect x="1" y="1" width="26" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.5 6.2v7.6L18 10z" fill="currentColor"/></svg></a>
 <a class="all" id="all" href="https://www.youtube.com/playlist?list=PLQJf2JuUxsz0"><span id="all-label">Open the playlist on YouTube</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -261,6 +268,7 @@ footer a{color:var(--ash)}
   var sortBox = document.getElementById("sort"), sortEntry = document.getElementById("sort-entry");
   var nowBox = document.getElementById("now"), nowLabel = document.getElementById("now-label");
   var nowArtist = document.getElementById("now-artist"), nowSong = document.getElementById("now-song");
+  var shareBtn = document.getElementById("share"), shareLabel = document.getElementById("share-label"), shareId = "", shareTimer = 0;
   var songs = [], byId = {}, items = [], shownSongs = 0, totalSongs = 0, next = 0, mode = "new", query = "", nowId = "";
   var newest = "", curList = null, curHot = false, curFirst = false, secN = 0;
 
@@ -472,6 +480,7 @@ footer a{color:var(--ash)}
     nowBox.classList.toggle("idle", !playing);
     nowLabel.textContent = playing ? "Now playing" : "Up first";
     nowArtist.textContent = s.artist; nowSong.textContent = s.song;
+    shareId = id; shareBtn.hidden = false;
     if (playing) {
       hasPlayed = true;
       document.getElementById("nowbar-artist").textContent = s.artist;
@@ -619,6 +628,25 @@ footer a{color:var(--ash)}
   }
   if (phone.addEventListener) phone.addEventListener("change", updateBar);
   bar.addEventListener("click", toPlayer);
+
+  // Share the video in the side column: the phone's share sheet, or the link copied on a computer.
+  function shareSaid(text) {
+    shareLabel.textContent = text; shareLabel.className = "said"; clearTimeout(shareTimer);
+    shareTimer = setTimeout(function () { shareLabel.textContent = "Share"; shareLabel.className = "visually-hidden"; }, 2000);
+  }
+  shareBtn.addEventListener("click", function () {
+    var s = byId[shareId];
+    if (!s) return;
+    var url = location.origin + location.pathname + "#v=" + s.id, title = s.artist + " – " + s.song;
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+      navigator.share({ title: title, text: title + " on New Heaviness", url: url }).catch(function () {});
+      return;
+    }
+    function manual() { window.prompt("Copy this link:", url); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { shareSaid("Link copied"); }, manual);
+    } else manual();
+  });
 
   // Follow invitation: once a video has played to the end, until it's dismissed or used.
   var nudge = document.getElementById("nudge"), nudgeOff = false;

@@ -1,6 +1,6 @@
 ---
 name: New Heaviness
-description: The best new heavy music videos
+description: Curated new heavy music videos
 colors:
   soot: "#1b1615"
   soot-raised: "#221c1a"
@@ -68,7 +68,7 @@ typography:
 rounded:
   hair: "1px"
   frame: "2px"
-  player: "3px"
+  focus: "3px"
   control: "4px"
 spacing:
   xs: "8px"
@@ -113,8 +113,8 @@ components:
     height: "44px"
   player-frame:
     backgroundColor: "{colors.glaze-lo}"
-    rounded: "{rounded.player}"
-    padding: "4px"
+    rounded: "{rounded.frame}"
+    padding: "2px"
   thumb-frame:
     backgroundColor: "{colors.frame-grey}"
     rounded: "{rounded.frame}"
@@ -125,6 +125,13 @@ components:
     typography: "{typography.tag}"
     rounded: "{rounded.frame}"
     padding: "4px 7px 3px"
+  button-share:
+    textColor: "{colors.ash-dim}"
+    rounded: "18px"
+    padding: "9px"
+  now-bar:
+    backgroundColor: "{colors.soot-raised}"
+    textColor: "{colors.ash}"
 ---
 
 # Design System: New Heaviness
@@ -133,7 +140,7 @@ components:
 
 **Creative North Star: "The Raku Vessel"**
 
-The page is a fired pot, not a streaming app. A warm soot-black clay ground carries everything; a silver-white glaze appears on exactly two objects, the player frame and the Follow button; ember orange is reserved for the one hot thing, the video that is playing. Everything else stays quiet so the YouTube thumbnails supply the colour. The chrome NEW HEAVINESS wordmark sits top-left as the only metallic flourish, blended into the soot rather than boxed.
+The page is a fired pot, not a streaming app. A warm soot-black clay ground carries everything; a silver-white glaze appears on exactly two objects, the player frame and the Follow button; ember orange is reserved for the one hot thing, the video that is playing. Everything else stays quiet so the YouTube thumbnails supply the colour. The chrome NEW HEAVINESS wordmark, with its tagline "Curated new heavy music videos" drawn beneath it, sits top-left as the only metallic flourish, blended into the soot rather than boxed.
 
 Density is moderate and editorial: a main column of bare thumbnails on the left, a narrow side column on the right that holds what is playing, the follow action, order and search, and, further down, each week's date. Weeks read as a log, newest first; older weeks cool slightly. Type is one family, Schibsted Grotesk, worked hard at the extremes: heavy, tight, uppercase dates and band names against small, tracked labels.
 
@@ -142,7 +149,7 @@ The world rejects the category's equal-card gallery with chrome everywhere: no t
 **Key Characteristics:**
 - Warm soot ground with two faint radial glows, never flat black.
 - Silver glaze on two objects only: player frame and Follow button.
-- Ember marks only the live state: now-playing rim, tag, dot, and the "new since your last visit" note.
+- Ember marks only the live state: now-playing rim, tag, dot, the phone now-playing bar's dot and label, and the "new since your last visit" note.
 - Bare thumbnails in thin dim-grey frames; names sit directly on the ground.
 - One typeface, Schibsted Grotesk 400 to 800, with tabular numerals.
 - Small radii (1 to 4px); soft, low shadows only under glazed objects.
@@ -152,18 +159,18 @@ The world rejects the category's equal-card gallery with chrome everywhere: no t
 A warm, low-chroma soot ramp, a pale ash text pair, a silver glaze pair, and a single ember accent.
 
 ### Primary
-- **Ember** (ember): the hot thing. The 2px inset rim and "Now playing" tag on the current card, the dot and label of the Now playing entry, the "New since your last visit" note, and the search caret. Nothing else.
+- **Ember** (ember): the hot thing. The 2px inset rim and "Now playing" tag on the current card, the dot and label of the Now playing entry and of the phone now-playing bar, the "New since your last visit" note, and the search caret. Nothing else.
 - **On Ember** (on-ember): text on the ember tag; the soot itself.
 
 ### Secondary
 - **Silver Glaze** (glaze): the Follow on YouTube button surface.
-- **Low Glaze** (glaze-lo): the player's 4px frame, slightly dimmer than the button so the video stays the brightest thing.
+- **Low Glaze** (glaze-lo): the player's 2px frame, slightly dimmer than the button so the video stays the brightest thing.
 - **Glaze Ink** (ink) and **Glaze Ink Dim** (ink-dim): text on glaze; the handle line under "Follow on YouTube" uses the dim ink.
 
 ### Neutral
 - **Soot** (soot): page ground, html background, scrollbar track, theme colour.
-- **Raised Soot** (soot-raised): control wells: sort group, search field, Show all button.
-- **Pressed Soot** (soot-pressed): active sort option, hovered controls, skeleton bars.
+- **Raised Soot** (soot-raised): control wells (sort group, search field, Show all button) and the phone now-playing bar.
+- **Pressed Soot** (soot-pressed): active sort option, hovered controls (including the round hover behind the Share and dismiss icons), skeleton bars.
 - **Soot Line** (soot-line): every 1px rule and control border; scrollbar thumb; resting link underline in the side column.
 - **Warm Glow** (glow-warm) and **Low Glow** (glow-low): the two radial gradients on the body (1200x600 at 12% -10%, 900x700 at 100% 40%).
 - **Ash** (ash): primary text, band names, week dates, focus outline, selection background.
@@ -223,13 +230,14 @@ Mostly flat, with depth carried by tone: the soot ramp steps from ground to rais
 
 ## Shapes
 
-Corners are barely softened: 1px on images inside frames, 2px on thumbnail frames, tags and skeletons, 3px on the player and focus outline, 4px on controls. Frames are padding, not borders: the player is a 4px glaze rim, a thumbnail a 2px dim-grey rim. Rules are 1px soot lines. The only round form is the 7px ember dot beside "Now playing".
+Corners are barely softened: 1px on images inside frames, 2px on the player, thumbnail frames, tags and skeletons, 3px on the focus outline, 4px on controls. Frames are padding, not borders: the player is a 2px glaze rim, a thumbnail a 2px dim-grey rim. Rules are 1px soot lines. The only round forms are the ember dots beside "Now playing" (7px in the column, 8px in the phone bar) and the circular hover behind icon-only buttons (Share, dismiss).
 
 ## Components
 
 ### Buttons
 - **Follow (primary):** the glazed object in the column. Glaze surface, ink text at 700/15px with a 500/13px dim-ink handle line below, a 28x20 outlined YouTube-play SVG at the right, 4px radius, 13px 14px padding. Hover rises 1px and deepens the shadow (0.25s, the out-expo ease).
 - **Show all (secondary):** raised soot well, 1px soot-line border, ash text 600/15px, 12px 18px, 44px min height. Hover: border to dim ash, surface to pressed soot. Full width on phones.
+- **Share (icon only):** the three-joined-dots share symbol, 18px, dim ash, at the right end of the Now playing label line, with a 9px padded round hit area that fills pressed soot on hover (pointer devices only). On touch it opens the device share sheet; elsewhere it copies the video link and shows "Link copied" in 600/13px ash beside the icon for 2s. Its accessible name is "Share" and the copy note is announced politely.
 - **Playlist link (tertiary):** "All N on YouTube", 600/15px ash with a soot-line underline that turns ash on hover, and a 14px outbound arrow that nudges up-right 2px.
 
 ### Segmented Control (Order)
@@ -250,10 +258,19 @@ Corners are barely softened: 1px on images inside frames, 2px on thumbnail frame
 - **Cooling:** thumbnails in weeks other than the newest drop to 78% saturation; their dates turn dim ash.
 
 ### Navigation
-There is no navigation bar. The masthead is the chrome wordmark image, up to 560px wide, set with `mix-blend-mode: lighten` and a negative left margin so its own dark box dissolves into the soot. The footer is a 1px-ruled row of 13px dim-ash text with ash links.
+There is no navigation bar. The masthead is the chrome wordmark image (tagline "Curated new heavy music videos" drawn in, between two thin rules), up to 560px wide, set with `mix-blend-mode: lighten` and a negative left margin so its own dark box dissolves into the soot. The footer is a 1px-ruled row of 13px dim-ash text with ash links.
 
 ### Now Playing Entry (signature)
-The head of the side column: a label with a 7px dot (ember when playing, dim ash "Up first" before anything plays), then the band in the 800 headline and the song in 18px dim ash beneath.
+The head of the side column: a label line with a 7px dot (ember when playing, dim ash "Up first" before anything plays) and the Share icon at its right end, then the band in the 800 headline and the song in 18px dim ash beneath.
+
+### Follow Prompt
+A quiet line under the player that appears only after a video has played to the end: 15px dim-ash "Enjoying these?" and an ash 700 link "Follow New Heaviness on YouTube" ("Follow on YouTube" on phones), with a 32px round dismiss icon at the right. It fades in 4px from above (none with reduced motion). Dismissing it or following hides it for good on that browser. No glaze: the glazed Follow button stays the only one.
+
+### Phone Now-Playing Bar
+On phones only, once something has played and the player is scrolled out of view: a fixed bar at the bottom, raised soot with a 1px soot-line top rule and safe-area padding. An 8px ember dot, the ember "Now playing" label, the band (700/15px ash) and song (13px dim ash), each one line with ellipsis, and an up-chevron. Tapping it scrolls back to the player. Tapping a video on a phone keeps the scroll position; the bar is how you get back. The page reserves 84px at the bottom so the bar never covers the footer.
+
+### Video Links
+The address follows what's playing (`#v=<YouTube video id>`), so it can be copied and shared; opening such a link queues that video first and shows it as "Up first". An unknown id falls back to the newest video.
 
 ### Week Head (signature)
 The date in the 800 uppercase display size, sticky in the side column under a 1px rule, followed by the count label and, when relevant, the ember "New since your last visit" note.
@@ -263,7 +280,7 @@ The date in the 800 uppercase display size, sticky in the side column under a 1p
 ### Do:
 - **Do** keep the ground soot with its two warm radial glows; set new surfaces on soot-raised or soot-pressed, divided by 1px soot lines.
 - **Do** reserve ember for what is playing and what is new to this visitor.
-- **Do** frame imagery with padding rims (2px frame-grey for thumbnails, 4px glaze-lo for the player) rather than borders or tiles.
+- **Do** frame imagery with padding rims (2px frame-grey for thumbnails, 2px glaze-lo for the player) rather than borders or tiles.
 - **Do** set band names heavier and brighter than song titles, in Schibsted Grotesk only.
 - **Do** keep the two-column rhythm (flexible main, 290px side column, 40px gap) for any new section.
 - **Do** keep controls at 44px touch height and the 2px ash focus outline.
@@ -275,3 +292,5 @@ The date in the 800 uppercase display size, sticky in the side column under a 1p
 - **Don't** add crackle or other surface texture, metal-cliché ornament, or chrome effects beyond the wordmark.
 - **Don't** cast shadows from soot surfaces.
 - **Don't** set a tracked uppercase label above a headline as an eyebrow.
+- **Don't** add new labelled rows to the side column; small actions go on an existing line as an icon (as Share does) or outside the column.
+- **Don't** make claims in copy ("the best", "every week", view counts); describe what the site is.

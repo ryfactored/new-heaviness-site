@@ -129,7 +129,7 @@
   ],
   "narrative": {
     "northStar": "The Raku Vessel",
-    "overview": "The page is a fired pot, not a streaming app. A warm soot-black clay ground carries everything; a silver-white glaze appears on exactly two objects, the player frame and the Follow button; ember orange is reserved for the one hot thing, the video that is playing. Everything else stays quiet so the YouTube thumbnails supply the colour. The chrome NEW HEAVINESS wordmark sits top-left as the only metallic flourish, blended into the soot rather than boxed.\n\nDensity is moderate and editorial: a main column of bare thumbnails on the left, a narrow side column on the right that holds what is playing, the follow action, order and search, and, further down, each week's date. Weeks read as a log, newest first; older weeks cool slightly. Type is one family, Schibsted Grotesk, worked hard at the extremes: heavy, tight, uppercase dates and band names against small, tracked labels.\n\nThe world rejects the category's equal-card gallery with chrome everywhere: no tiles behind names, no glossy panels, no crackle texture, no metal-cliché ornament.",
+    "overview": "The page is a fired pot, not a streaming app. A warm soot-black clay ground carries everything; a silver-white glaze appears on exactly two objects, the player frame and the Follow button; ember orange is reserved for the one hot thing, the video that is playing. Everything else stays quiet so the YouTube thumbnails supply the colour. The chrome NEW HEAVINESS wordmark, with its tagline \"Curated new heavy music videos\" drawn beneath it, sits top-left as the only metallic flourish, blended into the soot rather than boxed.\n\nDensity is moderate and editorial: a main column of bare thumbnails on the left, a narrow side column on the right that holds what is playing, the follow action, order and search, and, further down, each week's date. Weeks read as a log, newest first; older weeks cool slightly. Type is one family, Schibsted Grotesk, worked hard at the extremes: heavy, tight, uppercase dates and band names against small, tracked labels.\n\nThe world rejects the category's equal-card gallery with chrome everywhere: no tiles behind names, no glossy panels, no crackle texture, no metal-cliché ornament.",
     "keyCharacteristics": [
       "Warm soot ground with two faint radial glows, never flat black.",
       "Silver glaze on two objects only: player frame and Follow button.",
@@ -148,7 +148,7 @@
     "dos": [
       "Do keep the ground soot with its two warm radial glows; set new surfaces on soot-raised or soot-pressed, divided by 1px soot lines.",
       "Do reserve ember for what is playing and what is new to this visitor.",
-      "Do frame imagery with padding rims (2px frame-grey for thumbnails, 4px glaze-lo for the player) rather than borders or tiles.",
+      "Do frame imagery with padding rims (2px frame-grey for thumbnails, 2px glaze-lo for the player) rather than borders or tiles.",
       "Do set band names heavier and brighter than song titles, in Schibsted Grotesk only.",
       "Do keep the two-column rhythm (flexible main, 290px side column, 40px gap) for any new section.",
       "Do keep controls at 44px touch height and the 2px ash focus outline."
