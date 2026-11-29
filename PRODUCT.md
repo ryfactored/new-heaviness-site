@@ -12,7 +12,7 @@ Heavy-music fans who drop by now and then to catch up on the newest music videos
 
 ## Product Purpose
 
-newheaviness.com is the public home of **New Heaviness**, a curated stream of the best new heavy music videos: heavy metal, heavy rock, hardcore and heavy punk. It shows the **New Heaviness: Latest** YouTube playlist as a player and a song grid. It works when a fan can see what's new in seconds and start watching straight away.
+newheaviness.com is the public home of **New Heaviness**, a curated stream of new heavy music videos: heavy metal, heavy rock, hardcore and heavy punk. It shows the **New Heaviness: Latest** YouTube playlist as a player and a song grid. It works when a fan can see what's new in seconds and start watching straight away.
 
 ## Positioning
 
@@ -36,7 +36,7 @@ newheaviness.com is the public home of **New Heaviness**, a curated stream of th
 
 ## Brand Commitments
 
-- Name **New Heaviness**, YouTube handle @newheaviness. Tagline: "The best new heavy music videos".
+- Name **New Heaviness**, YouTube handle @newheaviness. Tagline: "Curated new heavy music videos".
 - Channel icon (chrome N locked with an outlined steel H inside a thin steel ring) and banner, with sources in the pipeline repo's `brand/`. Site copies: `icon.png`, `header.png`, `og.png`.
 - Brand type: Michroma (wordmark, monogram) and Archivo 500 (tagline). Colours: background `#0D0F14` with a chrome gradient (`#FFFFFF` → `#C9D1DA` → `#4B5563` → `#E8EDF2` → `#8A96A3`). These are recorded brand assets, not a full site design system.
 
