@@ -1,1252 +1,1343 @@
 {
  "playlist": "PLQJf2JuUxsz0",
- "updated": "2026-11-28",
+ "updated": "2026-12-06",
  "songs": [
+  {
+   "id": "8iXe4E3_Ju0",
+   "artist": "THE HALO EFFECT",
+   "song": "Mechanism Of Loss",
+   "added": "2026-12-06",
+   "vpd": 109103
+  },
+  {
+   "id": "YwaUPoj02oA",
+   "artist": "Ando San",
+   "song": "Bounce feat. Fred Durst",
+   "added": "2026-12-06",
+   "vpd": 49074
+  },
+  {
+   "id": "DxtdRp43yhc",
+   "artist": "“DING DONG DITCH (MEGA MEGATONS)”",
+   "song": "",
+   "added": "2026-12-06",
+   "vpd": 15172
+  },
+  {
+   "id": "6cyC2IdjXJc",
+   "artist": "Currents",
+   "song": "Lost",
+   "added": "2026-12-06",
+   "vpd": 67344
+  },
+  {
+   "id": "w2RX8z3Zh6o",
+   "artist": "Calva Louise",
+   "song": "Chains",
+   "added": "2026-12-06",
+   "vpd": 34862
+  },
+  {
+   "id": "pnOLIqyWwHY",
+   "artist": "ENEMY INSIDE",
+   "song": "Monster",
+   "added": "2026-12-06",
+   "vpd": 9058
+  },
+  {
+   "id": "h9mDwqMtpls",
+   "artist": "Bitter Breath",
+   "song": "I Hope Your Light Is Bleak",
+   "added": "2026-12-06",
+   "vpd": 7591
+  },
+  {
+   "id": "MwSE5PJSDrA",
+   "artist": "CROWNSHIFT",
+   "song": "The Shadows We Buried",
+   "added": "2026-12-06",
+   "vpd": 9942
+  },
+  {
+   "id": "vtrp7XrmYp0",
+   "artist": "BLACKTOOTHED",
+   "song": "SCAR TISSUE feat. ANNISOKAY",
+   "added": "2026-12-06",
+   "vpd": 9511
+  },
+  {
+   "id": "sx0eRi7HyUY",
+   "artist": "DYNAZTY",
+   "song": "Red Herring",
+   "added": "2026-12-06",
+   "vpd": 23592
+  },
+  {
+   "id": "jAgwxfs0FNo",
+   "artist": "No Warning",
+   "song": "PAST THE POINT (feat. Greg Willmott)",
+   "added": "2026-12-06",
+   "vpd": 7863
+  },
+  {
+   "id": "MiaNnlF28Wc",
+   "artist": "Tom Morello",
+   "song": "I Am Not Yours to Command",
+   "added": "2026-12-06",
+   "vpd": 35690
+  },
+  {
+   "id": "LFsOHQw55C4",
+   "artist": "LEGION OF THE DAMNED",
+   "song": "Vampyr",
+   "added": "2026-12-06",
+   "vpd": 17903
+  },
+  {
+   "id": "8TbB105VxwQ",
+   "artist": "Heilung",
+   "song": "Heilung",
+   "added": "2026-12-06",
+   "vpd": 82981
+  },
+  {
+   "id": "HaJN2gwaZcU",
+   "artist": "Avslut",
+   "song": "Death of Hope",
+   "added": "2026-12-06",
+   "vpd": 6500
+  },
+  {
+   "id": "6t3hJFKOViw",
+   "artist": "UNDERSAVE",
+   "song": "Effervescent Futile Thoughts Of A Phobic Being",
+   "added": "2026-12-06",
+   "vpd": 335
+  },
+  {
+   "id": "_PGYfK0Eaio",
+   "artist": "RESOLVE",
+   "song": "Neon Tide",
+   "added": "2026-12-06",
+   "vpd": 7662
+  },
+  {
+   "id": "laRGYEXZKTw",
+   "artist": "Commoner",
+   "song": "Cobalt Blue (ft. Split Chain)",
+   "added": "2026-12-06",
+   "vpd": 1695
+  },
+  {
+   "id": "SgR8Orwq4aI",
+   "artist": "STARSET",
+   "song": "v 0 y a g e r",
+   "added": "2026-12-06",
+   "vpd": 74229
+  },
+  {
+   "id": "WQ0VuBzE55k",
+   "artist": "Heilung",
+   "song": "Heilung",
+   "added": "2026-12-06",
+   "vpd": 65577
+  },
+  {
+   "id": "7emeW_28Nag",
+   "artist": "Heilung",
+   "song": "Heilung",
+   "added": "2026-12-06",
+   "vpd": 22422
+  },
+  {
+   "id": "lbg7MFBRQm0",
+   "artist": "Calva Louise",
+   "song": "La Promesa",
+   "added": "2026-12-06",
+   "vpd": 13658
+  },
+  {
+   "id": "LfE5WMmwRaM",
+   "artist": "STARSET",
+   "song": "t r a n s f u s 1 0 n",
+   "added": "2026-12-06",
+   "vpd": 12325
+  },
+  {
+   "id": "INq9EDnFGq4",
+   "artist": "The Dead Daisies",
+   "song": "Lift Me Up",
+   "added": "2026-12-06",
+   "vpd": 10945
+  },
+  {
+   "id": "hqJjC2_QWCw",
+   "artist": "STARSET",
+   "song": "a n n 1 h 1 l a t 1 0 n",
+   "added": "2026-12-06",
+   "vpd": 19713
+  },
   {
    "id": "nSi5Jf2r3CY",
    "artist": "Meridian Veil",
    "song": "The Watcher",
    "added": "2026-11-28",
-   "vpd": 895
+   "vpd": 887
   },
   {
    "id": "_Wkma_Ix1bg",
    "artist": "Suidakra",
    "song": "Dawnbringer",
    "added": "2026-11-28",
-   "vpd": 804
+   "vpd": 782
   },
   {
    "id": "QB6wQbG4kXg",
    "artist": "Knosis",
    "song": "GAREKI [瓦礫] feat. LiL Lotus",
    "added": "2026-11-28",
-   "vpd": 15747
+   "vpd": 15625
   },
   {
    "id": "KGLN7QXKjYc",
    "artist": "MYSTIC PROPHECY",
    "song": "In Metal",
    "added": "2026-11-28",
-   "vpd": 13984
+   "vpd": 14082
   },
   {
    "id": "a6c0TfQOBmo",
    "artist": "EVIL INVADERS",
    "song": "Bloodstains",
    "added": "2026-11-28",
-   "vpd": 11950
+   "vpd": 11986
   },
   {
    "id": "_m16B2HJA70",
    "artist": "SAMAEL",
    "song": "Europa",
    "added": "2026-11-28",
-   "vpd": 17377
+   "vpd": 17051
   },
   {
    "id": "LtRoYbja5KE",
    "artist": "Say Grace",
    "song": "Dead End ft. Isaac (Mankind Grief)",
    "added": "2026-11-28",
-   "vpd": 1159
+   "vpd": 1165
   },
   {
    "id": "Fp7ksfDCoVw",
    "artist": "Battlesnake",
    "song": "Mud Wife",
    "added": "2026-11-28",
-   "vpd": 791
+   "vpd": 774
   },
   {
    "id": "9LtOvZVDxlU",
    "artist": "EXTERMINATION DISMEMBERMENT",
    "song": "DEATH ITSELF",
    "added": "2026-11-28",
-   "vpd": 5121
+   "vpd": 5038
   },
   {
    "id": "4F8crMl1pDQ",
    "artist": "SACRAL RAGE",
    "song": "NEO ENDER 2026",
    "added": "2026-11-28",
-   "vpd": 511
+   "vpd": 502
   },
   {
    "id": "lmJpBWeXqKU",
    "artist": "THE HARA",
    "song": "Every Part Of Me",
    "added": "2026-11-28",
-   "vpd": 2969
+   "vpd": 2901
   },
   {
    "id": "IQwisykcUyo",
    "artist": "HEATHEN",
    "song": "Goddess of the Light",
    "added": "2026-11-28",
-   "vpd": 10149
+   "vpd": 10186
   },
   {
    "id": "Fsk4X2ua5wQ",
    "artist": "Chiodos",
    "song": "A Particular Proclivity for Pain",
    "added": "2026-11-28",
-   "vpd": 3802
+   "vpd": 3742
   },
   {
    "id": "a6qujxxbUjQ",
    "artist": "BLACK SPIKES",
    "song": "MARA",
    "added": "2026-11-28",
-   "vpd": 4776
+   "vpd": 4694
   },
   {
    "id": "anwJ8pQK_4k",
    "artist": "Grayscale Season",
    "song": "I Know What You Are",
    "added": "2026-11-28",
-   "vpd": 1228
+   "vpd": 1208
   },
   {
    "id": "fIdqqkG8sng",
    "artist": "Second Harbour",
    "song": "Cyclical",
    "added": "2026-11-28",
-   "vpd": 24011
+   "vpd": 25023
   },
   {
    "id": "eBTxIc94xGw",
    "artist": "Light the Fire",
    "song": "Ghost Story",
    "added": "2026-11-28",
-   "vpd": 806
+   "vpd": 792
   },
   {
    "id": "XxNGVU1jCe8",
    "artist": "MAVIS",
    "song": "Tracing Shadows",
    "added": "2026-11-28",
-   "vpd": 2029
+   "vpd": 1999
   },
   {
    "id": "Im-R69htAEQ",
    "artist": "CYHRA",
    "song": "Venom In Me",
    "added": "2026-11-28",
-   "vpd": 773
+   "vpd": 765
   },
   {
    "id": "qbVF3QTzWqc",
    "artist": "Trivium",
    "song": "The Terror",
    "added": "2026-11-22",
-   "vpd": 56415
+   "vpd": 55752
   },
   {
    "id": "wuu9nhs_80o",
    "artist": "GATES TO HELL",
    "song": "Rotting Heart",
    "added": "2026-11-22",
-   "vpd": 1931
+   "vpd": 1899
   },
   {
    "id": "spiT48NBGnM",
    "artist": "U.D.O.",
    "song": "The Sky Is The Limit",
    "added": "2026-11-22",
-   "vpd": 27056
+   "vpd": 26709
   },
   {
    "id": "MpEVMnaHyUo",
    "artist": "Oh, Sleeper",
    "song": "Frontline Livin",
    "added": "2026-11-22",
-   "vpd": 6869
+   "vpd": 6773
   },
   {
    "id": "Ehv6uhIGXdI",
    "artist": "DOWN",
    "song": "They Walk The Night",
    "added": "2026-11-22",
-   "vpd": 24362
+   "vpd": 24082
   },
   {
    "id": "mb4hVM4m0zo",
    "artist": "ANGELUS APATRIDA",
    "song": "Burn It Down",
    "added": "2026-11-22",
-   "vpd": 8772
+   "vpd": 8659
   },
   {
    "id": "en6H4BAR3Nw",
    "artist": "FLOYA",
    "song": "IDWK",
    "added": "2026-11-22",
-   "vpd": 6806
+   "vpd": 6703
   },
   {
    "id": "U4OW8xB-z-Q",
    "artist": "SELF DECEPTION",
    "song": "GODDAMN ME",
    "added": "2026-11-22",
-   "vpd": 6028
+   "vpd": 5931
   },
   {
    "id": "CymbzNBKmrk",
    "artist": "Celestial Sanctuary",
    "song": "Subhuman Scum",
    "added": "2026-11-22",
-   "vpd": 1765
+   "vpd": 1747
   },
   {
    "id": "49ZR7QC3zVk",
    "artist": "BRAINSTORM",
    "song": "Neon Stream",
    "added": "2026-11-22",
-   "vpd": 17297
+   "vpd": 17176
   },
   {
    "id": "huISlTUE0nI",
    "artist": "Guilt Trip",
    "song": "Guilt Trip (10th Anniversary Version)",
    "added": "2026-11-22",
-   "vpd": 2969
+   "vpd": 2945
   },
   {
    "id": "a6fnB86xlyM",
    "artist": "Bruce Dickinson",
    "song": "Speaking In Tongues",
    "added": "2026-11-22",
-   "vpd": 98705
+   "vpd": 97395
   },
   {
    "id": "RTCkNhzsjws",
    "artist": "SEVEN KINGDOMS",
    "song": "Dissonance",
    "added": "2026-11-22",
-   "vpd": 1168
+   "vpd": 1153
   },
   {
    "id": "ALq6X-OucWI",
    "artist": "Within Temptation & S10",
    "song": "Through Fire & Ashes",
    "added": "2026-11-22",
-   "vpd": 178331
+   "vpd": 177312
   },
   {
    "id": "xK8X0sM6BNQ",
    "artist": "Kerry King",
    "song": "My War",
    "added": "2026-11-22",
-   "vpd": 66332
+   "vpd": 65426
   },
   {
    "id": "fU_GLKFc0ok",
    "artist": "Nordjevel",
    "song": "Damnous",
    "added": "2026-11-22",
-   "vpd": 2225
+   "vpd": 2203
   },
   {
    "id": "J1H8rlprxvQ",
    "artist": "SERENITY",
    "song": "Melancholia",
    "added": "2026-11-22",
-   "vpd": 4085
+   "vpd": 4030
   },
   {
    "id": "DoU6XsUF65w",
    "artist": "Bury Tomorrow",
    "song": "Assimilate",
    "added": "2026-11-22",
-   "vpd": 22357
+   "vpd": 22064
   },
   {
    "id": "kcINkU07ZiI",
    "artist": "heaven in her arms",
    "song": "残花(ZANKA)",
    "added": "2026-11-22",
-   "vpd": 1925
+   "vpd": 1902
   },
   {
    "id": "EodXAG9J_jM",
    "artist": "Survivalist",
    "song": "House Of Hate",
    "added": "2026-11-22",
-   "vpd": 1401
+   "vpd": 1384
   },
   {
    "id": "mGS23MqFy6Y",
    "artist": "Sons Of Steel",
    "song": "Toxin",
    "added": "2026-11-22",
-   "vpd": 1104
+   "vpd": 1095
   },
   {
    "id": "4PxaWh7w810",
    "artist": "P.O.D.",
    "song": "OUTBREAK (feat. Cory Brandan)",
    "added": "2026-11-22",
-   "vpd": 11169
+   "vpd": 11126
   },
   {
    "id": "hWD6f343ukU",
    "artist": "SUICIDE SILENCE",
    "song": "Make Your Exit",
    "added": "2026-11-22",
-   "vpd": 12911
+   "vpd": 12874
   },
   {
    "id": "LJ3Nmsjysw4",
    "artist": "SUICIDE SILENCE",
    "song": "Graceless",
    "added": "2026-11-22",
-   "vpd": 8097
+   "vpd": 8073
   },
   {
    "id": "fahYK-1DPDo",
    "artist": "FEAR FACTORY",
    "song": "Detonizer",
    "added": "2026-11-15",
-   "vpd": 20494
+   "vpd": 20412
   },
   {
    "id": "JxOuEI6jrxM",
    "artist": "From Ashes To New",
    "song": "After Death",
    "added": "2026-11-15",
-   "vpd": 13682
+   "vpd": 13609
   },
   {
    "id": "PoHhC6JA1YE",
    "artist": "Kingdom Of Giants",
    "song": "Past Life",
    "added": "2026-11-15",
-   "vpd": 4553
+   "vpd": 4516
   },
   {
    "id": "nd-yly5-0C4",
    "artist": "Wolves At The Gate",
    "song": "Firewall",
    "added": "2026-11-15",
-   "vpd": 9354
+   "vpd": 9269
   },
   {
    "id": "yRc1QcFyzHE",
    "artist": "Kittie",
    "song": "Mouthful of Poison XXV",
    "added": "2026-11-15",
-   "vpd": 12857
+   "vpd": 12768
   },
   {
    "id": "6ddVL88nbBg",
    "artist": "CHRIS HARMS",
    "song": "U† I†",
    "added": "2026-11-15",
-   "vpd": 4178
+   "vpd": 4206
   },
   {
    "id": "BXcmiY5kCL4",
    "artist": "AVATAR",
    "song": "Naughty List feat. Zakk Wylde",
    "added": "2026-11-15",
-   "vpd": 73370
+   "vpd": 73390
   },
   {
    "id": "JRx7KrVd85o",
    "artist": "SABLE HILLS",
    "song": "Higanbana",
    "added": "2026-11-15",
-   "vpd": 17680
+   "vpd": 17506
   },
   {
    "id": "Tyeuw02fOtg",
    "artist": "ICE SEALED EYES",
    "song": "Here With You (feat. Eiga)",
    "added": "2026-11-15",
-   "vpd": 6996
+   "vpd": 6911
   },
   {
    "id": "UsfOv5W3SR8",
    "artist": "SERIOUS BLACK",
    "song": "Little Bird Fly",
    "added": "2026-11-15",
-   "vpd": 8332
+   "vpd": 8231
   },
   {
    "id": "b1bNHt9VXqU",
    "artist": "DORO",
    "song": "I Believe In Love",
    "added": "2026-11-15",
-   "vpd": 4391
+   "vpd": 4421
   },
   {
    "id": "mCzCi6gaVB4",
    "artist": "Queens of the Stone Age",
    "song": "From the Cliff",
    "added": "2026-11-15",
-   "vpd": 14912
+   "vpd": 14756
   },
   {
    "id": "mTlTI1qKbcQ",
    "artist": "ACCVSED",
    "song": "1981",
    "added": "2026-11-15",
-   "vpd": 9870
+   "vpd": 9948
   },
   {
    "id": "1VQvthAQlJA",
    "artist": "BONES UK",
    "song": "HITS LIKE HOME",
    "added": "2026-11-15",
-   "vpd": 7293
+   "vpd": 7207
   },
   {
    "id": "ijlRRv_PUUs",
    "artist": "Make Them Suffer",
    "song": "BLACK SHEEP",
    "added": "2026-11-15",
-   "vpd": 30861
+   "vpd": 31347
   },
   {
    "id": "kFD5-tB3fcQ",
    "artist": "GRIMMING",
    "song": "Pankh",
    "added": "2026-11-15",
-   "vpd": 1513
+   "vpd": 1496
   },
   {
    "id": "Fo79kDjDQzk",
    "artist": "WALLS OF JERICHO",
    "song": "The Flame",
    "added": "2026-11-15",
-   "vpd": 9247
+   "vpd": 9535
   },
   {
    "id": "bqwjiKYQ66A",
    "artist": "Clutch",
    "song": "Beware the Fever",
    "added": "2026-11-15",
-   "vpd": 23839
+   "vpd": 23688
   },
   {
    "id": "cSMZN-b3k9s",
    "artist": "Silent Planet",
    "song": "fangs!! (ft. Jacob Charlton)",
    "added": "2026-11-15",
-   "vpd": 9074
+   "vpd": 8986
   },
   {
    "id": "uToesgfdXuQ",
    "artist": "Viscera",
    "song": "Merciless By Nature",
    "added": "2026-11-15",
-   "vpd": 1240
+   "vpd": 1230
   },
   {
    "id": "VSjbU9AQCRw",
    "artist": "Deux Visages",
    "song": "Call It Goodbye",
    "added": "2026-11-10",
-   "vpd": 207
+   "vpd": 206
   },
   {
    "id": "_Ly52zrMtYo",
    "artist": "DISTANT",
    "song": "Into Despair",
    "added": "2026-11-10",
-   "vpd": 1126
+   "vpd": 1119
   },
   {
    "id": "azoRzGXRfvg",
    "artist": "Extol",
    "song": "The One And The Many",
    "added": "2026-11-10",
-   "vpd": 704
+   "vpd": 699
   },
   {
    "id": "xITmceQKRJA",
    "artist": "Carnifex",
    "song": "The Process Of Pain (ft. Chaney Crabb, Entheos)",
    "added": "2026-11-10",
-   "vpd": 11815
+   "vpd": 11702
   },
   {
    "id": "GXlVN4KEAYM",
    "artist": "DEATH ANGEL",
    "song": "The Never Was",
    "added": "2026-11-10",
-   "vpd": 6937
+   "vpd": 6879
   },
   {
    "id": "MI_MChgl3kM",
    "artist": "Comeback Kid",
    "song": "Shedding Season feat. Courtney LaPlante",
    "added": "2026-11-10",
-   "vpd": 22752
-  },
-  {
-   "id": "ds_2ymHYTzY",
-   "artist": "Erdling",
-   "song": "Schreit mich an",
-   "added": "2026-11-10",
-   "vpd": 1882
+   "vpd": 22562
   },
   {
    "id": "gpB6VnP6v4w",
    "artist": "Whitechapel",
    "song": "Bedlam",
    "added": "2026-11-10",
-   "vpd": 12962
-  },
-  {
-   "id": "iIq_nILv2MA",
-   "artist": "The Hate Project",
-   "song": "Annihilation",
-   "added": "2026-11-10",
-   "vpd": 226
-  },
-  {
-   "id": "nX1OZNMuLYs",
-   "artist": "Blame Me!",
-   "song": "Imposter",
-   "added": "2026-11-10",
-   "vpd": 1177
-  },
-  {
-   "id": "_ZXxAZFfOSg",
-   "artist": "KNIFE",
-   "song": "Nightmare",
-   "added": "2026-11-10",
-   "vpd": 1248
+   "vpd": 12864
   },
   {
    "id": "qBVKyl-4MsU",
    "artist": "Hatebreed",
    "song": "Decisions Become Destinies",
    "added": "2026-11-10",
-   "vpd": 22464
-  },
-  {
-   "id": "ugdf9xMH3FU",
-   "artist": "ZETRA",
-   "song": "Adrena",
-   "added": "2026-11-10",
-   "vpd": 2955
+   "vpd": 22272
   },
   {
    "id": "CIUURkj7jJo",
    "artist": "RESOLVE",
    "song": "Mind Awake, Body Asleep",
    "added": "2026-11-10",
-   "vpd": 10740
-  },
-  {
-   "id": "NEsCUB46fyE",
-   "artist": "Cloak",
-   "song": "Nigredo - Initium",
-   "added": "2026-11-10",
-   "vpd": 1098
-  },
-  {
-   "id": "Qiq2koJ00ZY",
-   "artist": "CUTTERRED FLESH (Czech Republic)",
-   "song": "Le Horla",
-   "added": "2026-11-10",
-   "vpd": 5672
-  },
-  {
-   "id": "_0JoQqm1lEk",
-   "artist": "Atoll",
-   "song": "Weed Witch (feat. Dan Tucker of Crown Magnetar)",
-   "added": "2026-11-10",
-   "vpd": 391
+   "vpd": 10659
   },
   {
    "id": "AJqKIok4rRU",
    "artist": "Ministry",
    "song": "Crickets",
    "added": "2026-11-10",
-   "vpd": 4698
-  },
-  {
-   "id": "CLn85oTHVvc",
-   "artist": "CRYSTAL EYES",
-   "song": "Remembrance",
-   "added": "2026-11-10",
-   "vpd": 871
-  },
-  {
-   "id": "Fdp3LoE_SZY",
-   "artist": "ghostbells",
-   "song": "Phantoms",
-   "added": "2026-11-10",
-   "vpd": 1569
+   "vpd": 4671
   },
   {
    "id": "grEeORVRz20",
    "artist": "Escape The Fate",
    "song": "Paranoia",
    "added": "2026-11-10",
-   "vpd": 5740
+   "vpd": 5709
   },
   {
    "id": "jLIBbb6SlUo",
    "artist": "ROB ZOMBIE",
    "song": "Sir Lord Acid Wolfman",
    "added": "2026-11-10",
-   "vpd": 10434
+   "vpd": 10365
   },
   {
    "id": "mBlmjEVArDM",
    "artist": "ENEMY INSIDE",
    "song": "Rag Doll feat. As Everything Unfolds & Lake Malice",
    "added": "2026-11-10",
-   "vpd": 10617
+   "vpd": 10536
   },
   {
    "id": "r0wNX7SrwlE",
    "artist": "Metal Church",
    "song": "Dead to Rights",
    "added": "2026-11-10",
-   "vpd": 4709
+   "vpd": 4682
   },
   {
    "id": "tfNIus1BWj4",
    "artist": "Currents",
    "song": "Retributioner",
    "added": "2026-11-10",
-   "vpd": 9755
+   "vpd": 9711
   },
   {
    "id": "yYeVjDryHYw",
    "artist": "Darkest Hour",
    "song": "Salvation",
    "added": "2026-11-10",
-   "vpd": 2324
+   "vpd": 2308
   },
   {
    "id": "6JaAFgLYspA",
    "artist": "SUNBORN",
    "song": "Silent Attraction",
    "added": "2026-11-10",
-   "vpd": 19875
+   "vpd": 19746
   },
   {
    "id": "Ik02rKWCVzU",
    "artist": "Thy Catafalque",
    "song": "Cseremisz",
    "added": "2026-11-10",
-   "vpd": 1055
+   "vpd": 1051
   },
   {
    "id": "Vkwx6YDRKjM",
    "artist": "CROWNSHIFT",
    "song": "In The Dead Of Night",
    "added": "2026-11-10",
-   "vpd": 5474
+   "vpd": 5434
   },
   {
    "id": "Wrq85CtBYh8",
    "artist": "Imminence",
    "song": "Crestfallen",
    "added": "2026-11-10",
-   "vpd": 20261
+   "vpd": 20147
   },
   {
    "id": "cA2zi07B7xs",
    "artist": "PYROCLAST",
    "song": "Prisoner Game",
    "added": "2026-11-10",
-   "vpd": 1513
+   "vpd": 1524
   },
   {
    "id": "olhjYCDCOLY",
    "artist": "200 Stab Wounds",
    "song": "Sweet Suicide",
    "added": "2026-11-10",
-   "vpd": 2757
+   "vpd": 2740
   },
   {
    "id": "QO37AC65-HE",
    "artist": "Tom Morello",
    "song": "Everyone Gets Everything They Want",
    "added": "2026-11-10",
-   "vpd": 9146
+   "vpd": 9086
   },
   {
    "id": "cP1nWDpfuFY",
    "artist": "Entheos",
    "song": "Hell is a Part of Me",
    "added": "2026-11-10",
-   "vpd": 2205
+   "vpd": 2189
   },
   {
    "id": "p8V8dSsqAjs",
    "artist": "Bear Ghost",
    "song": "ScareBNB",
    "added": "2026-11-10",
-   "vpd": 2510
+   "vpd": 2498
   },
   {
    "id": "14Qtk4laYyY",
    "artist": "DYNAZTY",
    "song": "The Mission",
    "added": "2026-11-10",
-   "vpd": 7334
+   "vpd": 7300
   },
   {
    "id": "8e-iEN3v6vQ",
    "artist": "Yoth Iria",
    "song": "Dare to Rebel",
    "added": "2026-11-10",
-   "vpd": 1463
+   "vpd": 1456
   },
   {
    "id": "WTfJwmhhPH0",
    "artist": "Void Sector Zero",
    "song": "Extraterrestrial Disassembly",
    "added": "2026-11-10",
-   "vpd": 979
+   "vpd": 974
   },
   {
    "id": "0IDrSmBXZbk",
    "artist": "TAKIDA",
    "song": "Tale Of Four Broken Men",
    "added": "2026-11-09",
-   "vpd": 1363
+   "vpd": 1359
   },
   {
    "id": "WgM2lXSwapw",
    "artist": "TURMION KÄTILÖT",
    "song": "Näe Minut",
    "added": "2026-11-09",
-   "vpd": 1466
+   "vpd": 1458
   },
   {
    "id": "pMZh9xbsUpk",
    "artist": "Bad Wolves",
    "song": "Jolene (With Dolly Parton)",
    "added": "2026-11-10",
-   "vpd": 1499
+   "vpd": 1495
   },
   {
    "id": "wSlQfbh2CFw",
    "artist": "What Lies Below",
    "song": "Return To Nothing",
    "added": "2026-11-10",
-   "vpd": 6011
+   "vpd": 5973
   },
   {
    "id": "xWF2IuEO2nw",
    "artist": "Polyphia",
    "song": "LET THERE BE LIGHT",
    "added": "2026-11-10",
-   "vpd": 61213
+   "vpd": 60942
   },
   {
    "id": "FjOdj5iefDM",
    "artist": "HALF ME",
    "song": "Through Prayer x Melancholia x Coup d‘Etat",
    "added": "2026-11-09",
-   "vpd": 4006
+   "vpd": 3983
   },
   {
    "id": "J4xnP2K4Bjw",
    "artist": "VINDICTA",
    "song": "IDOL(L)S",
    "added": "2026-11-09",
-   "vpd": 5403
+   "vpd": 5386
   },
   {
    "id": "O4pf13iML6c",
    "artist": "BEAST IN BLACK",
    "song": "Lost Children",
    "added": "2026-11-09",
-   "vpd": 27332
+   "vpd": 27185
   },
   {
    "id": "fWP2246QpGg",
    "artist": "EVIL INVADERS",
    "song": "D.S.S. (Death Strikes Suddenly)",
    "added": "2026-11-09",
-   "vpd": 4933
+   "vpd": 4906
   },
   {
    "id": "yK38Bk16I94",
    "artist": "Broken By The Scream",
    "song": "Parallel Universe",
    "added": "2026-11-09",
-   "vpd": 1188
+   "vpd": 1183
   },
   {
    "id": "9e7ukGODz-A",
    "artist": "DELAIN",
    "song": "We Are Fire",
    "added": "2026-11-09",
-   "vpd": 10805
+   "vpd": 10749
   },
   {
    "id": "cBxmD4tpjA0",
    "artist": "DOMINUM",
    "song": "Thriller",
    "added": "2026-11-09",
-   "vpd": 2709
+   "vpd": 2694
   },
   {
    "id": "3xl8XZzwdL0",
    "artist": "INSOMNIUM",
    "song": "The Hour Grows Late feat. Tomi Joutsen, Tomi Koivusaari, Santeri Kallio",
    "added": "2026-11-09",
-   "vpd": 8261
+   "vpd": 8226
   },
   {
    "id": "vbx4zMSptyc",
    "artist": "DORO",
    "song": "You R Not Alone",
    "added": "2026-11-15",
-   "vpd": 4079
+   "vpd": 4061
   },
   {
    "id": "hU-6puARYb4",
    "artist": "REVNOIR x REEBZ",
    "song": "Far From Home",
    "added": "2026-11-09",
-   "vpd": 5548
+   "vpd": 5520
   },
   {
    "id": "i4LRLRZXrmQ",
    "artist": "CATALYST CRIME feat. Chris Harms",
    "song": "POLARIS",
    "added": "2026-11-09",
-   "vpd": 4311
+   "vpd": 4308
   },
   {
    "id": "3pzOvoCztCE",
    "artist": "EXTERMINATION DISMEMBERMENT",
    "song": "ENSLAVER OF THE CONTINENTS",
    "added": "2026-11-09",
-   "vpd": 2843
+   "vpd": 2832
   },
   {
    "id": "o53x88pFRls",
    "artist": "TEMPERANCE",
    "song": "The Fool",
    "added": "2026-11-09",
-   "vpd": 4714
+   "vpd": 4693
   },
   {
    "id": "CiMMFk5PhaU",
    "artist": "Staind",
    "song": "Ghosts",
    "added": "2026-11-15",
-   "vpd": 31865
+   "vpd": 31775
   },
   {
    "id": "VIXX8kFi3NQ",
    "artist": "GLORYHAMMER",
    "song": "Starfighters Of Leuchars",
    "added": "2026-11-09",
-   "vpd": 10936
+   "vpd": 10890
   },
   {
    "id": "YYpMhrPNBcc",
    "artist": "BLACK SPIKES",
    "song": "APATIJA",
    "added": "2026-11-09",
-   "vpd": 2569
+   "vpd": 2558
   },
   {
    "id": "zIRLcfrBtKg",
    "artist": "HEATHEN",
    "song": "Escapegoat",
    "added": "2026-11-09",
-   "vpd": 2797
+   "vpd": 2783
   },
   {
    "id": "eyEAG4hAXNQ",
    "artist": "Wage War",
    "song": "Silk",
    "added": "2026-11-09",
-   "vpd": 2846
+   "vpd": 2836
   },
   {
    "id": "nAn07Rn2oRM",
    "artist": "Palaye Royale",
    "song": "Lost In Translation",
    "added": "2026-11-09",
-   "vpd": 7355
+   "vpd": 7341
   },
   {
    "id": "RyTI4-f7KFc",
    "artist": "MENTAL CRUELTY",
    "song": "Dämmerbruch/Ride Of The Valkyries",
    "added": "2026-11-09",
-   "vpd": 2807
+   "vpd": 2794
   },
   {
    "id": "q08vc253eKw",
    "artist": "Trivium",
    "song": "Crown In The Grave",
    "added": "2026-11-15",
-   "vpd": 30275
+   "vpd": 30174
   },
   {
    "id": "8DnPfZiQrzY",
    "artist": "Darkest Hour",
    "song": "Warrior",
    "added": "2026-11-09",
-   "vpd": 2649
+   "vpd": 2638
   },
   {
    "id": "E3zAo0M6yjQ",
    "artist": "WALLS OF JERICHO",
    "song": "True Til' Death",
    "added": "2026-11-09",
-   "vpd": 2804
+   "vpd": 2793
   },
   {
    "id": "bKOyGjvCHdg",
    "artist": "DOWN",
    "song": "The Myth",
    "added": "2026-11-09",
-   "vpd": 12618
+   "vpd": 12579
   },
   {
    "id": "0MLo_RevONg",
    "artist": "Hippie Death Cult",
    "song": "Grit, Blood & Bone",
    "added": "2026-11-09",
-   "vpd": 8758
+   "vpd": 8717
   },
   {
    "id": "tAV8GKNcQp4",
    "artist": "RESOLVE",
    "song": "Godtier",
    "added": "2026-11-09",
-   "vpd": 4934
+   "vpd": 4914
   },
   {
    "id": "Ovs73gvNHlI",
    "artist": "Wage War",
    "song": "God Complex",
    "added": "2026-11-09",
-   "vpd": 5490
+   "vpd": 5470
   },
   {
    "id": "TPx14dmjN9A",
    "artist": "Thy Catafalque",
    "song": "Tömbök",
    "added": "2026-11-09",
-   "vpd": 1252
+   "vpd": 1249
   },
   {
    "id": "1KsMny9tGMo",
    "artist": "Escape The Fate",
    "song": "Last Goodbye",
    "added": "2026-11-09",
-   "vpd": 4811
+   "vpd": 4792
   },
   {
    "id": "Vr1hrHpRHLI",
    "artist": "Miss May I",
    "song": "Bury Me Down",
    "added": "2026-11-09",
-   "vpd": 2367
+   "vpd": 2358
   },
   {
    "id": "sqBZHJ6gIyQ",
    "artist": "FEUERSCHWANZ x IN EXTREMO",
    "song": "Carpe Noctem",
    "added": "2026-11-09",
-   "vpd": 7391
+   "vpd": 7368
   },
   {
    "id": "2ZTp_vVNzPQ",
    "artist": "Comeback Kid",
    "song": "Yesterday's Gone feat. Incendiary",
    "added": "2026-11-09",
-   "vpd": 3458
+   "vpd": 3444
   },
   {
    "id": "44jjqBkRBUQ",
    "artist": "DIAMANTE",
    "song": "Cool Down",
    "added": "2026-11-09",
-   "vpd": 3890
+   "vpd": 3874
   },
   {
    "id": "Ih1eV02h6zo",
    "artist": "Vulvodynia",
    "song": "Twin Tyrants",
    "added": "2026-11-09",
-   "vpd": 1483
+   "vpd": 1481
   },
   {
    "id": "I-lOSPSeYFE",
    "artist": "Spiritbox",
    "song": "Mourning",
    "added": "2026-11-09",
-   "vpd": 31391
+   "vpd": 31330
   },
   {
    "id": "8zLtcnYFXjk",
    "artist": "GLORYHAMMER",
    "song": "Warriors of Auchtermuchty",
    "added": "2026-11-09",
-   "vpd": 4041
+   "vpd": 4032
   },
   {
    "id": "XP7sYZ9HJP4",
    "artist": "HOKKA",
    "song": "Vampire (Feat. Lost Society & Jussi 69 of The 69 Eyes)",
    "added": "2026-11-09",
-   "vpd": 1429
+   "vpd": 1426
   },
   {
    "id": "3sYZPOSPlBM",
    "artist": "ORBIT CULTURE",
    "song": "Nuclear God",
    "added": "2026-11-09",
-   "vpd": 7546
+   "vpd": 7531
   },
   {
    "id": "46MYLbjKmGI",
    "artist": "Saosin",
    "song": "Just Be Honest",
    "added": "2026-11-09",
-   "vpd": 6986
+   "vpd": 6967
   },
   {
    "id": "CxcWshagY3c",
    "artist": "BEAST IN BLACK",
    "song": "Fear The Beast",
    "added": "2026-11-09",
-   "vpd": 20559
+   "vpd": 20507
   },
   {
    "id": "Q8a59n-IgrU",
    "artist": "TEMPERANCE",
    "song": "The Tower: Lean Into Fear",
    "added": "2026-11-09",
-   "vpd": 1943
+   "vpd": 1939
   },
   {
    "id": "ghLSbA1jyJw",
    "artist": "TAKIDA",
    "song": "In Your Bed",
    "added": "2026-11-09",
-   "vpd": 1710
+   "vpd": 1705
   },
   {
    "id": "6gvjHuhtkYo",
    "artist": "HALF ME",
    "song": "King",
    "added": "2026-11-09",
-   "vpd": 1052
+   "vpd": 1050
   },
   {
    "id": "Hu_sTDU7Idw",
    "artist": "Vana",
    "song": "Bleeding Heart",
    "added": "2026-11-09",
-   "vpd": 9074
+   "vpd": 9052
   },
   {
    "id": "nul8ViTNLAo",
    "artist": "VILLAGERS OF IOANNINA CITY",
    "song": "Requiem",
    "added": "2026-11-09",
-   "vpd": 3365
+   "vpd": 3356
   },
   {
    "id": "-nGjVNCyDU0",
    "artist": "PEELINGFLESH",
    "song": "Murderous Intent (feat. Mike Ryan of Missing Link)",
    "added": "2026-11-09",
-   "vpd": 1454
+   "vpd": 1455
   },
   {
    "id": "8XvcmvO3F90",
    "artist": "EVIL INVADERS",
    "song": "Dreamstate",
    "added": "2026-11-09",
-   "vpd": 5144
+   "vpd": 5127
   },
   {
    "id": "L7_WhhKmqOE",
    "artist": "THE DARK.FM",
    "song": "Thai Angel",
    "added": "2026-11-09",
-   "vpd": 1975
+   "vpd": 1969
   },
   {
    "id": "TJ7z90nq67M",
    "artist": "SABLE HILLS",
    "song": "Homura feat. Fuki",
    "added": "2026-11-09",
-   "vpd": 2971
+   "vpd": 2964
   },
   {
    "id": "Vjj9Jni_wEs",
    "artist": "MENTAL CRUELTY",
    "song": "FROST",
    "added": "2026-11-09",
-   "vpd": 3450
+   "vpd": 3439
   },
   {
    "id": "oBXQ-iOHzlY",
    "artist": "Kingdom Of Giants",
    "song": "Reign",
    "added": "2026-11-09",
-   "vpd": 1567
+   "vpd": 1565
   },
   {
    "id": "3UR2iGAh05E",
    "artist": "U.D.O.",
    "song": "I'll Die Trying",
    "added": "2026-11-09",
-   "vpd": 5574
+   "vpd": 5556
   },
   {
    "id": "ZczRl9va6CU",
    "artist": "Ministry",
    "song": "Singularity",
    "added": "2026-11-09",
-   "vpd": 1232
+   "vpd": 1230
   },
   {
    "id": "gXcapkDd_j4",
    "artist": "Holding Absence",
    "song": "Heaven",
    "added": "2026-11-09",
-   "vpd": 1051
+   "vpd": 1048
   },
   {
    "id": "eAOIpDUDGX4",
    "artist": "Queens of The Stone Age",
    "song": "Where The Goth Girls At?",
    "added": "2026-11-09",
-   "vpd": 30796
+   "vpd": 30705
   },
   {
    "id": "FohGGZLyynU",
    "artist": "CRYPTA",
    "song": "A Portrait of Decay",
    "added": "2026-11-09",
-   "vpd": 5656
+   "vpd": 5641
   },
   {
    "id": "MhfVFsTTZec",
    "artist": "FLOYA",
    "song": "Juneau",
    "added": "2026-11-09",
-   "vpd": 1925
+   "vpd": 1919
   },
   {
    "id": "WyfIzJwwOTc",
    "artist": "Polyphia",
    "song": "WITH EYES TO SEE",
    "added": "2026-11-09",
-   "vpd": 12491
+   "vpd": 12454
   },
   {
    "id": "jIYwv_5aK5I",
    "artist": "ABBIE FALLS",
    "song": "Violence",
    "added": "2026-11-09",
-   "vpd": 1188
+   "vpd": 1185
   },
   {
    "id": "EyRwfLU-9t0",
    "artist": "THUNDERMOTHER",
    "song": "Bimbo Boost",
    "added": "2026-11-09",
-   "vpd": 1791
-  },
-  {
-   "id": "PvRh1zwGKJ4",
-   "artist": "SAVE US",
-   "song": "Last Of Me",
-   "added": "2026-11-09",
-   "vpd": 1866
+   "vpd": 1785
   },
   {
    "id": "RJBgQq8itGY",
    "artist": "METALITE",
    "song": "Neon Rain",
    "added": "2026-11-09",
-   "vpd": 1880
+   "vpd": 1874
   },
   {
    "id": "lDFzlqhgpMU",
    "artist": "Tom Morello",
    "song": "UNCONQUERED (Feat. KNEECAP)",
    "added": "2026-11-09",
-   "vpd": 4594
+   "vpd": 4581
   },
   {
    "id": "xxmOExtoxEA",
    "artist": "From Ashes To New",
    "song": "Love Me",
    "added": "2026-11-09",
-   "vpd": 5778
+   "vpd": 5763
   },
   {
    "id": "uk3qSHeqTAk",
    "artist": "BLACK SPIKES",
    "song": "SENAS DEMONAS",
    "added": "2026-11-09",
-   "vpd": 1026
+   "vpd": 1023
   },
   {
    "id": "2niRD9AE1Kw",
    "artist": "Void Sector Zero",
    "song": "Vortex Divinium",
    "added": "2026-11-09",
-   "vpd": 1045
+   "vpd": 1043
   },
   {
    "id": "3epxzO-JinU",
    "artist": "Hatebreed",
    "song": "The Carrion Choir",
    "added": "2026-11-09",
-   "vpd": 7948
-  },
-  {
-   "id": "EUyEHqFtwoI",
-   "artist": "THE NEW ROSES",
-   "song": "Saints & Sinners",
-   "added": "2026-11-09",
-   "vpd": 12758
+   "vpd": 7919
   },
   {
    "id": "_0fr6OHGgPs",
    "artist": "Tony Iommi",
    "song": "Stormwatcher",
    "added": "2026-11-09",
-   "vpd": 14545
+   "vpd": 14492
   },
   {
    "id": "wU7D1awFMus",
    "artist": "WOLVES IN THE THRONE ROOM",
    "song": "Estuary",
    "added": "2026-11-09",
-   "vpd": 1538
+   "vpd": 1535
   },
   {
    "id": "I5qZI_v8eGs",
    "artist": "Trivium",
    "song": "Dead Inside Of Me",
    "added": "2026-11-15",
-   "vpd": 18143
+   "vpd": 18093
   },
   {
    "id": "Z4kgKBCIGFE",
    "artist": "Clutch",
    "song": "Wasted Lands",
    "added": "2026-11-15",
-   "vpd": 9281
+   "vpd": 9262
   }
  ]
 }
